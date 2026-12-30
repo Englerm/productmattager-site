@@ -259,8 +259,12 @@ html.reading { overflow: hidden; }
 .quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
 .quote { margin: 0; display: grid; align-content: space-between; gap: 1rem; min-width: 0; background: var(--ink-2); border: 1px solid var(--rule); border-radius: 10px; padding: 1.3rem; }
 .quote blockquote { margin: 0; color: var(--fg); opacity: 0.9; }
-.quote.feature { grid-column: 1 / -1; border-color: rgba(255,176,59,0.4); padding: clamp(1.3rem, 3vw, 2rem); }
-.quote.feature blockquote { font-size: 1.08rem; display: grid; gap: 0.8rem; max-width: 70ch; }
+.quotes-big { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+.quotes-big + .quotes { margin-top: -1rem; }
+/* side by side, the shorter quote is set larger so both cards look full */
+@media (min-width: 900px) { .quote.feature.short blockquote { font-size: 1.55rem; line-height: 1.5; } }
+.quote.feature { border-color: rgba(255,176,59,0.4); padding: clamp(1.3rem, 3vw, 2rem); }
+.quote.feature blockquote { font-size: 1.08rem; display: grid; align-content: start; gap: 0.8rem; }
 .quote blockquote p { margin: 0; color: inherit; }
 .quote figcaption { border-top: 1px solid var(--rule); padding-top: 0.8rem; }
 .quote b { display: block; }
@@ -637,9 +641,11 @@ html.on-desk, .on-desk body { background: #fff; }
         <p class="eyebrow">Recommendations</p>
         <h2>What people actually say.</h2>
       </div>
-      <div class="quotes">
+      <div class="quotes-big">
         <figure class="quote feature"><blockquote><p>"Matt delivered one of the most impressive product interviews I've seen... Bringing him on board was an easy decision.</p><p>He led the product strategy for evolving our Connected Devices platform into a shared architecture that allows us to create new league and team apps from a common template. Building on that foundation, Matt drove the product experience and launch of the WNBA Connected apps on Apple TV, Amazon Fire TV, Android TV, and Roku for the 2026 season...</p><p>Matt cares deeply about the fan experience, consistently using fan feedback and data to guide his product decisions... He was constantly exploring new ideas and finding opportunities to automate workflows and improve how we work."</p></blockquote><figcaption><b>Shannon Rhodes</b><span>AVP of Connected Engineering, NBA</span></figcaption></figure>
-        <figure class="quote feature"><blockquote><p>"Matt hit the ground running immediately and worked to develop dynamic relationships across the organization. Those relationships allowed him to lead a multi-faceted team that was confident in his guidance, while he ensured direction was clear and collaborative. As a result, the application was delivered on-time and exceeded expectations across the board."</p></blockquote><figcaption><b>Kyle Magee</b><span>Digital Product Leader, NBA · managed Matt directly</span></figcaption></figure>
+        <figure class="quote feature short"><blockquote><p>"Matt hit the ground running immediately and worked to develop dynamic relationships across the organization. Those relationships allowed him to lead a multi-faceted team that was confident in his guidance, while he ensured direction was clear and collaborative. As a result, the application was delivered on-time and exceeded expectations across the board."</p></blockquote><figcaption><b>Kyle Magee</b><span>Digital Product Leader, NBA · managed Matt directly</span></figcaption></figure>
+      </div>
+      <div class="quotes">
         <figure class="quote"><blockquote>"I had the pleasure of working closely with Matt, and I can confidently say that he is one of the most exceptional product managers I've encountered. His ability to navigate the complexities of product development while maintaining a clear focus on the user and business goals is truly remarkable. Beyond his technical prowess, Matt's leadership style fosters trust and collaboration."</blockquote><figcaption><b>Adrian Cireasa</b><span>Project Manager, Nickelodeon</span></figcaption></figure>
         <figure class="quote"><blockquote>"At Tubi, he demonstrated his ability to drive significant results with key partners like Amazon and Apple. He never shied away from a challenge, happily stepping up to lead when there was a vacuum, like shepherding the Vision Pro launch across the finish line."</blockquote><figcaption><b>David Golan</b><span>Senior Product Manager, Tubi</span></figcaption></figure>
         <figure class="quote"><blockquote>"His ability to clearly articulate the product vision was instrumental in aligning our team. Whether engaging with stakeholders, negotiating priorities, or updating leadership, he did so with confidence and clarity."</blockquote><figcaption><b>Ben Clissen</b><span>Senior Technical PM, Paramount Global</span></figcaption></figure>
