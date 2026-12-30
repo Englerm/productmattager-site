@@ -436,6 +436,9 @@ html.on-desk, .on-desk body { background: #fff; }
 #player-close { position: absolute; left: 8px; top: 50%; width: 28px; height: 28px; margin-top: -14px; padding: 0; border: 3px solid var(--black); background: linear-gradient(45deg, transparent 44%, var(--black) 0 56%, transparent 0), linear-gradient(-45deg, transparent 44%, var(--black) 0 56%, transparent 0), #fff; cursor: pointer; }
 #player-close:hover { background-color: #ff8a3d; }
 
+/* three videos share one row; on a phone the newest one leads */
+@media (min-width: 561px) { .vids:has(> .vid:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vids > .vid:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
 /* a single video gets the full width; the row returns when there are more */
 @media (min-width: 761px) {
   .vids:has(> .vid:only-child) { grid-template-columns: minmax(0, 1fr); }
@@ -725,13 +728,23 @@ html.on-desk, .on-desk body { background: #fff; }
     <div class="wrap">
       <div class="head">
         <h2>Build it with AI. <em>I'll show you how.</em></h2>
-        <p>Short videos, one thing to try in each.</p>
+        <p>Short videos, one thing to try in each. The newest is first.</p>
       </div>
       <div class="vids">
         <button class="vid win" type="button" data-video="videos/fix-a-poster.mp4" data-title="Edit a flat image">
           <span class="bar"><span>0:48</span></span>
           <span class="shot"><img src="videos/fix-a-poster.jpg" width="720" height="840" loading="lazy" alt=""><svg class="play" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M0 0h3v1h2v1h2v1h1v1h1v3h-1v1h-1v1h-2v1h-2v1h-3z"/><path fill="#fff" d="M1 1h2v1h2v1h2v1h1v3h-1v1h-2v1h-2v1h-2z"/></svg></span>
           <span class="cap"><b>Edit a flat image</b><span>Change the words and the picture without the original file.</span></span>
+        </button>
+        <button class="vid win" type="button" data-video="videos/ai-cliche-font.mp4" data-title="Catch AI phrases in your writing">
+          <span class="bar"><span>0:55</span></span>
+          <span class="shot"><img src="videos/ai-cliche-font.jpg" width="720" height="840" loading="lazy" alt=""><svg class="play" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M0 0h3v1h2v1h2v1h1v1h1v3h-1v1h-1v1h-2v1h-2v1h-3z"/><path fill="#fff" d="M1 1h2v1h2v1h2v1h1v3h-1v1h-2v1h-2v1h-2z"/></svg></span>
+          <span class="cap"><b>Catch AI phrases in your writing</b><span>It draws a red line under tired AI phrases.</span></span>
+        </button>
+        <button class="vid win" type="button" data-video="videos/dog-phone-stand.mp4" data-title="Make a phone stand of your dog">
+          <span class="bar"><span>0:49</span></span>
+          <span class="shot"><img src="videos/dog-phone-stand.jpg" width="720" height="840" loading="lazy" alt=""><svg class="play" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M0 0h3v1h2v1h2v1h1v1h1v3h-1v1h-1v1h-2v1h-2v1h-3z"/><path fill="#fff" d="M1 1h2v1h2v1h2v1h1v3h-1v1h-2v1h-2v1h-2z"/></svg></span>
+          <span class="cap"><b>Make a phone stand of your dog</b><span>Describe an object and Claude builds it in 3D.</span></span>
         </button>
       </div>
     </div>
