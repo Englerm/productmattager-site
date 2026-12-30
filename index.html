@@ -1017,9 +1017,8 @@ html.on-desk, .on-desk body { background: #fff; }
     // lines
     g.strokeStyle = 'rgba(255,255,255,0.92)'; g.lineWidth = 0.06 * ppm;
     g.strokeRect(X(-HX), Z(-HZ), 2 * HX * ppm, 2 * HZ * ppm);
-    g.beginPath(); g.moveTo(X(0), Z(-HZ)); g.lineTo(X(0), Z(HZ)); g.stroke();
+    [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(X(0), Z(s * HZ)); g.lineTo(X(0), Z(s * 1.8)); g.stroke(); }); // stops at the circle, so no line crosses the portrait
     g.beginPath(); g.arc(X(0), Z(0), 1.8 * ppm, 0, Math.PI * 2); g.stroke();
-    g.beginPath(); g.arc(X(0), Z(0), 0.6 * ppm, 0, Math.PI * 2); g.stroke();
     [-1, 1].forEach(function (s) {
       g.strokeRect(s > 0 ? X(HX - 5.8) : X(-HX), Z(-2.45), 5.8 * ppm, 4.9 * ppm);
       g.beginPath(); g.arc(X(s * (HX - 5.8)), Z(0), 1.8 * ppm, 0, Math.PI * 2); g.stroke();
@@ -1031,11 +1030,6 @@ html.on-desk, .on-desk body { background: #fff; }
       var xe = s * (BASKET - Math.sqrt(6.75 * 6.75 - 6.6 * 6.6));
       [-6.6, 6.6].forEach(function (zz) { g.beginPath(); g.moveTo(X(s * HX), Z(zz)); g.lineTo(X(xe), Z(zz)); g.stroke(); });
     });
-    // center mark
-    g.fillStyle = 'rgba(255,255,255,0.95)';
-    g.font = '800 ' + Math.round(0.42 * ppm) + 'px "Bricolage Grotesque", "Arial Black", sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('MATTAGER', X(0), Z(0));
     // lighting
     var rg = g.createRadialGradient(X(0), Z(0), 2 * ppm, X(0), Z(0), 18 * ppm);
     rg.addColorStop(0, 'rgba(255,244,225,0.10)'); rg.addColorStop(0.6, 'rgba(0,0,0,0.05)'); rg.addColorStop(1, 'rgba(0,0,0,0.5)');
@@ -1045,6 +1039,12 @@ html.on-desk, .on-desk body { background: #fff; }
     var floor = new THREE.Mesh(new THREE.PlaneGeometry(M, M * H / W), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.8, depthWrite: false }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = 0.004; floor.renderOrder = 2;
     arena.add(floor);
+    // center mark: Matt's portrait, on its own sharper texture
+    var face = new THREE.TextureLoader().load('icons/court-portrait.png');
+    face.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    var mark = new THREE.Mesh(new THREE.PlaneGeometry(3.36, 3.36), new THREE.MeshBasicMaterial({ map: face, color: 0xa6a6ae, transparent: true, depthWrite: false }));
+    mark.rotation.x = -Math.PI / 2; mark.position.y = 0.006; mark.renderOrder = 3;
+    arena.add(mark);
     var around = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), new THREE.MeshBasicMaterial({ color: 0x03050b, transparent: true, opacity: 0.78, depthWrite: false }));
     around.rotation.x = -Math.PI / 2; around.position.y = 0.002; around.renderOrder = 1;
     arena.add(around);
