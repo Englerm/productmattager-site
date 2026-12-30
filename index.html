@@ -1,14 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="on-desk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Matt Engler – The Product Mattager</title>
-<meta name="description" content="Matt Engler, Senior Technical PM. Streaming, CTV, and platform products at the NBA, Tubi, and Nickelodeon.">
+<meta name="description" content="Matt Engler, Product Leader. AI media at Chronicle, plus streaming, CTV, and platform products at the NBA, Tubi, and Nickelodeon.">
 <meta property="og:title" content="Matt Engler – The Product Mattager">
 <meta property="og:description" content="I see around corners. Then I bring everyone else along.">
 <meta property="og:url" content="https://productmattager.com/">
-<meta name="theme-color" content="#0f0c14">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://productmattager.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An orange retro computer beside the words: I see around corners. Then I bring everyone else along.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matt Engler – The Product Mattager">
+<meta name="twitter:description" content="I see around corners. Then I bring everyone else along.">
+<meta name="twitter:image" content="https://productmattager.com/og.jpg">
+<link rel="canonical" href="https://productmattager.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#ffffff">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 *, *::before, *::after { box-sizing: border-box; }
@@ -19,7 +30,7 @@ img { max-width: 100%; }
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&family=Jersey+10&display=swap">
 <style>
 /* Layout: a pinned WebGL tunnel (three eras, newest first) with timed stops at each case study,
    then the tunnel ends and the rest of the site scrolls up as normal sections over it */
@@ -34,6 +45,7 @@ img { max-width: 100%; }
   --nba-panel: rgba(8, 22, 58, 0.78);   --nba-accent: #ff8f3d;  --nba-line: rgba(120, 165, 255, 0.4);
   --tubi-panel: rgba(69, 0, 157, 0.74); --tubi-accent: #ffff13; --tubi-line: rgba(255, 255, 19, 0.42);
   --nick-panel: rgba(46, 18, 0, 0.78);  --nick-accent: #8cff4a; --nick-line: rgba(255, 122, 0, 0.5);
+  --pixel: "Jersey 10", "Courier New", monospace; --pop: #ff5a00; --black: #0b0a0d;
   --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -50,7 +62,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-.spacer { height: 1000vh; }
+.spacer { height: 1260vh; }
 
 /* top bar */
 .topbar {
@@ -114,6 +126,7 @@ a { color: inherit; }
 }
 .card[data-zone="nba"] { --panel: var(--nba-panel); --accent: var(--nba-accent); --line: var(--nba-line); }
 .card[data-zone="nick"] { --panel: var(--nick-panel); --accent: var(--nick-accent); --line: var(--nick-line); }
+/* the Chronicle card is a window from the orange computer */
 .card.live { pointer-events: auto; }
 .card.hero {
   background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none;
@@ -265,7 +278,6 @@ html.reading { overflow: hidden; }
 }
 .cue span { display: inline-block; padding: 0.6rem 0.9rem; border: 1px solid var(--rule); border-radius: 99px; background: rgba(15,12,20,0.55); animation: bob 1.8s ease-in-out infinite; }
 .nogl .cue, .nogl .veil, .nogl #slime { display: none; }
-.gl .card.jumbo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .cue span { animation: none; } }
 
 /* fallback without WebGL */
@@ -291,6 +303,89 @@ html.reading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .hero .cue span { animation: none; }
 }
+
+/* --- jury fixes, Nov 2026 --- */
+/* 7. skip link, first tab stop */
+.skip { position: fixed; z-index: 10; top: 10px; left: 50%; transform: translate(-50%, -160%); padding: 0.65rem 1rem; border-radius: 99px; background: var(--amber); color: var(--ink); font: 600 0.85rem/1 var(--body); text-decoration: none; }
+.skip:focus-visible { transform: translate(-50%, 0); }
+/* 7, 9. rail: readable on hover and focus; 24px minimum hit area */
+.rail button { min-height: 24px; min-width: 24px; }
+.rail button:hover, .rail button:focus-visible { color: var(--fg); }
+.rail button:hover .dot { transform: scale(1.3); }
+@media (max-width: 760px) { .rail button { justify-content: center; } }
+/* 2. hover states */
+.btn { transition: box-shadow .2s, background .2s, color .2s, border-color .2s, transform .2s; }
+.btn:hover { box-shadow: 0 0 0 1px var(--amber), 0 0 18px 2px rgba(255, 176, 59, 0.55), 0 0 42px 6px rgba(255, 143, 61, 0.25); transform: translateY(-1px); }
+.btn.ghost:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.brand { display: inline-block; padding: 6px 0; transition: color .2s; }
+.brand span { display: inline-block; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), color .2s; }
+.brand:hover { color: var(--amber); }
+.brand:hover span { color: var(--fg); transform: translateY(-4px) scale(1.35); }
+.rail button.on:hover .dot { transform: scale(1.7); }
+.more, .proj a { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px; padding-bottom: 2px; transition: background-size .25s, letter-spacing .25s; }
+.more:hover, .proj a:hover { text-decoration: none; background-size: 100% 2px; letter-spacing: 0.02em; }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover, .rail button:hover .dot, .brand span, .brand:hover span { transition: none; transform: none; }
+  .more, .proj a { transition: none; }
+}
+
+/* ---------- opening: the orange computer on white ---------- */
+.gl .card.jumbo {
+  left: max(16px, 8vw); top: 48%; margin: 0; padding: 0; text-align: left;
+  width: min(42rem, 46vw); color: var(--black);
+}
+.gl .jumbo h1 { font: 400 clamp(3rem, 6.6vw, 7rem)/0.86 var(--pixel); letter-spacing: 0; text-wrap: wrap; }
+.gl .jumbo h1 em { display: block; color: var(--pop); }
+.gl .jumbo .sub { margin: 1.5rem 0 0; font: 600 1rem/1.5 var(--body); letter-spacing: 0; text-transform: none; color: var(--black); opacity: 1; }
+.card.window {
+  padding: 0; border: 4px solid var(--black); border-radius: 0; background: #fff; color: var(--black);
+  box-shadow: 8px 8px 0 var(--black); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.window .bar {
+  margin: 0; padding: 0.3rem 0; max-width: none; border-bottom: 4px solid var(--black); text-align: center; font: 400 1.6rem/1 var(--pixel); color: var(--black);
+  background: repeating-linear-gradient(var(--pop) 0 4px, #fff 4px 8px) 6px 50% / calc(100% - 12px) 20px no-repeat;
+}
+.window .bar span { background: #fff; padding: 0 0.7rem; }
+.window .in { padding: 1.3rem 1.5rem 1.5rem; }
+.window h2 { font: 400 clamp(2rem, 3.4vw, 2.9rem)/0.92 var(--pixel); letter-spacing: 0; }
+.window p { color: #2c2a33; }
+.window p.eyebrow { margin-bottom: 0.6rem; font: 600 0.9rem/1.3 var(--body); letter-spacing: 0; text-transform: none; color: #b83c00; }
+.window .tag { border: 2px solid var(--black); border-radius: 0; color: var(--black); font: 400 1.15rem/1 var(--pixel); letter-spacing: 0.01em; padding: 0.2rem 0.5rem 0.25rem; }
+.gl .card.window { left: auto; right: max(24px, 7vw); margin: 0; width: min(33rem, 44vw); }
+html.on-desk, .on-desk body { background: #fff; }
+/* page furniture in ink while the page is white */
+.on-desk body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='34' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-8v2h2v4h2v4h-2v2h-4v-2h-2v-4h-2v-4h-2v2h-2v2h-2v2H0z' fill='%230b0a0d'/%3E%3Cpath d='M2 4h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-6v4h2v4h2v2h-2v-2h-2v-4h-2v-4h-2v2h-2v2H2z' fill='%23fff'/%3E%3C/svg%3E") 0 0, default; }
+.on-desk .topbar .brand, .on-desk .rail button.on { color: var(--black); }
+.on-desk .topbar .brand span { color: var(--pop); }
+.on-desk .rail button { color: #66626f; }
+.on-desk .rail button:hover, .on-desk .rail button:focus-visible { color: var(--black); }
+.on-desk .rail button.on .dot { background: var(--pop); border-color: var(--pop); }
+.on-desk .rail .dot { border-radius: 0; }
+.on-desk .rail .lbl, .on-desk .cue, .on-desk .gauge { font-family: var(--pixel); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.02em; text-transform: none; }
+.on-desk .topbar .btn, .on-desk .cue span, .on-desk .gauge { border: 3px solid var(--black); border-radius: 0; background: #fff; color: var(--black); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.on-desk .topbar .btn { background: #ff8a3d; font: 400 1.25rem/1 var(--pixel); padding: 0.5rem 0.8rem; }
+.on-desk .gauge b { font-weight: 400; color: #b83c00; }
+.on-desk .cue span { padding: 0.45rem 0.8rem; }
+.on-desk :focus-visible { outline-color: var(--black); }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .gl .card.jumbo { left: 24px; top: 24%; width: calc(100vw - 56px); }
+  .gl .jumbo h1 { font-size: clamp(2.9rem, 14vw, 5.4rem); }
+  .gl .jumbo .sub { margin-top: 0.9rem; font-size: 0.8rem; }
+  .gl .card.window { right: max(42px, calc(50vw - 17rem)); top: 65%; width: min(34rem, calc(100vw - 62px)); }
+  .window .in { padding: 0.9rem 1rem 1.1rem; }
+  .window p { font-size: 0.94rem; line-height: 1.5; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .gl .card.jumbo { top: 26%; }
+  .gl .jumbo h1 { font-size: 2.5rem; }
+  .gl .jumbo .sub { margin-top: 0.6rem; }
+  .gl .card.window { top: 60%; }
+  .window .bar { font-size: 1.3rem; }
+  .window .in { padding: 0.7rem 0.9rem 0.9rem; }
+  .window h2 { font-size: 1.75rem; }
+  .window p { font-size: 0.86rem; line-height: 1.42; }
+  .window .tags { display: none; }
+}
 </style>
 
 </head>
@@ -298,7 +393,9 @@ html.reading { overflow: hidden; }
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="veil" id="veil" aria-hidden="true"></div>
 <canvas id="slime" aria-hidden="true"></canvas>
-<div class="cue" id="cue" aria-hidden="true"><span>Scroll to tip off ↓</span></div>
+<div class="cue" id="cue" aria-hidden="true"><span>Scroll to start ↓</span></div>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <a class="brand" href="#top">Matt Engler<span>.</span></a>
@@ -308,26 +405,37 @@ html.reading { overflow: hidden; }
 <nav aria-label="Chapters">
   <ul class="rail" id="rail">
     <li><button data-stop="0"><span class="dot"></span><span class="lbl">Start</span></button></li>
-    <li><button data-stop="1"><span class="dot"></span><span class="lbl">WNBA</span></button></li>
-    <li><button data-stop="2"><span class="dot"></span><span class="lbl">Fire TV</span></button></li>
-    <li><button data-stop="3"><span class="dot"></span><span class="lbl">Vision Pro</span></button></li>
-    <li><button data-stop="4"><span class="dot"></span><span class="lbl">Nick</span></button></li>
-    <li><button data-stop="5"><span class="dot"></span><span class="lbl">Super Brawl</span></button></li>
+    <li><button data-stop="1"><span class="dot"></span><span class="lbl">Chronicle</span></button></li>
+    <li><button data-stop="2"><span class="dot"></span><span class="lbl">WNBA</span></button></li>
+    <li><button data-stop="3"><span class="dot"></span><span class="lbl">Fire TV</span></button></li>
+    <li><button data-stop="4"><span class="dot"></span><span class="lbl">Vision Pro</span></button></li>
+    <li><button data-stop="5"><span class="dot"></span><span class="lbl">Nick</span></button></li>
+    <li><button data-stop="6"><span class="dot"></span><span class="lbl">Super Brawl</span></button></li>
     <li><button data-jump="building"><span class="dot"></span><span class="lbl">Building</span></button></li>
     <li><button data-jump="about"><span class="dot"></span><span class="lbl">About</span></button></li>
     <li><button data-jump="contact"><span class="dot"></span><span class="lbl">Contact</span></button></li>
   </ul>
 </nav>
 
-<main>
+<main id="main" tabindex="-1">
 <div class="stage" id="stage">
-  <section class="card hero jumbo" id="top" data-zone="nba">
+  <section class="card hero jumbo" id="top" data-zone="nba" data-stop="0">
     <h1>I see around corners. <em>Then I bring everyone else along.</em></h1>
-    <p class="sub">Senior Technical PM · NBA · Tubi · Nickelodeon</p>
+    <p class="sub">Product Leader · Chronicle · NBA · Tubi · Nickelodeon</p>
   </section>
 
-  <article class="card" data-zone="nba" data-style="rise">
-    <p class="eyebrow">NBA / WNBA · 2025–Present</p>
+  <article class="card window" data-zone="mac" data-style="window" data-stop="1">
+    <p class="bar" aria-hidden="true"><span>chronicle</span></p>
+    <div class="in">
+      <p class="eyebrow">Chronicle Media, 2026 to present</p>
+      <h2>Giving a fast-moving AI media startup a plan to build against</h2>
+      <p>Chronicle is a seed-stage AI media startup. As Product Leader, I set up a deal intake so product gets context before work starts. I'm also building a white-label system that turns one product into custom client demos, and ticket sizing that tracks engineer and AI agent effort side by side.</p>
+      <div class="tags"><span class="tag">AI Media</span><span class="tag">White Label</span><span class="tag">Product Operations</span><span class="tag">Agent Workflows</span></div>
+    </div>
+  </article>
+
+  <article class="card" data-zone="nba" data-style="rise" data-stop="2">
+    <p class="eyebrow">NBA / WNBA · 2025–2026</p>
     <h2>Building the WNBA's streaming home, from scratch</h2>
     <p>The WNBA's CTV app ran on a third-party platform that capped control over the fan experience and the roadmap. I led the team that rebuilt it in-house before the 2026 season.</p>
     <ul class="metrics">
@@ -337,7 +445,7 @@ html.reading { overflow: hidden; }
     <div class="card-foot"><button class="more" type="button" data-story="wnba">Read the story →</button><div class="app-icons"><img src="icons/wnba.png" alt="WNBA app icon" width="52" height="52"></div></div>
   </article>
 
-  <article class="card" data-zone="tubi" data-style="zoom">
+  <article class="card" data-zone="tubi" data-style="zoom" data-stop="3">
     <p class="eyebrow">Tubi · 2023–2024</p>
     <h2>The bottleneck hiding in plain sight on Fire TV</h2>
     <p>A technical constraint in how Tubi ingested channels was quietly capping revenue and discoverability. Fixing it meant rethinking the distribution strategy and convincing Amazon to come along.</p>
@@ -348,7 +456,7 @@ html.reading { overflow: hidden; }
     <div class="card-foot"><button class="more" type="button" data-story="firetv">Read the story →</button><div class="app-icons"><img src="icons/tubi.png" alt="Tubi app icon" width="52" height="52"></div></div>
   </article>
 
-  <article class="card" data-zone="tubi" data-style="zoom">
+  <article class="card" data-zone="tubi" data-style="zoom" data-stop="4">
     <p class="eyebrow">Tubi · 2023</p>
     <h2>Launching on Vision Pro when no one wanted to own it</h2>
     <p>Mid-crunch. New platform. Major partner commitment on the line. No clear owner. I stepped in, drove alignment across design and engineering, and shipped on time, with Apple's editorial backing to prove it.</p>
@@ -359,7 +467,7 @@ html.reading { overflow: hidden; }
     <div class="card-foot"><button class="more" type="button" data-story="visionpro">Read the story →</button><div class="app-icons"><img src="icons/tubi.png" alt="Tubi app icon" width="52" height="52"></div></div>
   </article>
 
-  <article class="card" data-zone="nick" data-style="rise">
+  <article class="card" data-zone="nick" data-style="rise" data-stop="5">
     <p class="eyebrow">Nickelodeon / Paramount · 2016–2023</p>
     <h2>Relaunching a Nick app when no one else knew what to do</h2>
     <p>Video, games, and discovery had become three separate products living inside one app. I unified them into a platform kids actually wanted to spend time in.</p>
@@ -370,7 +478,7 @@ html.reading { overflow: hidden; }
     <div class="card-foot"><button class="more" type="button" data-story="nick">Read the story →</button><div class="app-icons"><img src="icons/nick.png" alt="Nick app icon" width="52" height="52"><img src="icons/nickjr.png" alt="Nick Jr. app icon" width="52" height="52"></div></div>
   </article>
 
-  <article class="card" data-zone="nick" data-style="rise">
+  <article class="card" data-zone="nick" data-style="rise" data-stop="6">
     <p class="eyebrow">Nickelodeon / Paramount · 2016–2023</p>
     <h2>Proving a $5M game had an audience before it launched</h2>
     <p>Leadership doubted there was demand for Super Brawl Universe, Nick's biggest cross-IP kids' mobile game. I used data, pre-registration, and platform partnerships to de-risk the launch.</p>
@@ -385,7 +493,7 @@ html.reading { overflow: hidden; }
 
 
 <!-- Full case studies, shown in the story panel -->
-<template id="story-wnba" data-icons="wnba" data-zone="nba" data-eyebrow="NBA / WNBA · 2025–Present" data-title="Building the WNBA's streaming home, from scratch">
+<template id="story-wnba" data-icons="wnba" data-zone="nba" data-eyebrow="NBA / WNBA · 2025–2026" data-title="Building the WNBA's streaming home, from scratch">
   <h3>The setup</h3>
   <p>The WNBA's connected TV app ran on a third-party vendor's platform. That capped the league's control over the fan experience, the roadmap, and monetization, right as audience and ad demand were both growing fast.</p>
   <h3>What I did</h3>
@@ -508,7 +616,7 @@ html.reading { overflow: hidden; }
       <div>
         <p class="eyebrow">About</p>
         <h2>Hi, I'm Matt.</h2>
-        <p>I'm a senior PM with 10+ years in streaming. I lead with user empathy, product instinct, and data.</p>
+        <p>I'm a product leader with 10+ years in streaming and media. I lead with user empathy, product instinct, and data.</p>
         <p>Off the clock I read classic sci-fi, do puzzles, and try every new AI tool. I once lived in a caravan in the desert for a year.</p>
         <div class="tags" style="margin-top:1.4rem">
           <a class="btn ghost" href="https://www.linkedin.com/in/englermatthew" target="_blank" rel="noopener">LinkedIn</a>
@@ -530,6 +638,7 @@ html.reading { overflow: hidden; }
         <h2>What people actually say.</h2>
       </div>
       <div class="quotes">
+        <figure class="quote feature"><blockquote><p>"Matt delivered one of the most impressive product interviews I've seen... Bringing him on board was an easy decision.</p><p>He led the product strategy for evolving our Connected Devices platform into a shared architecture that allows us to create new league and team apps from a common template. Building on that foundation, Matt drove the product experience and launch of the WNBA Connected apps on Apple TV, Amazon Fire TV, Android TV, and Roku for the 2026 season...</p><p>Matt cares deeply about the fan experience, consistently using fan feedback and data to guide his product decisions... He was constantly exploring new ideas and finding opportunities to automate workflows and improve how we work."</p></blockquote><figcaption><b>Shannon Rhodes</b><span>AVP of Connected Engineering, NBA</span></figcaption></figure>
         <figure class="quote feature"><blockquote><p>"Matt hit the ground running immediately and worked to develop dynamic relationships across the organization. Those relationships allowed him to lead a multi-faceted team that was confident in his guidance, while he ensured direction was clear and collaborative. As a result, the application was delivered on-time and exceeded expectations across the board."</p></blockquote><figcaption><b>Kyle Magee</b><span>Digital Product Leader, NBA · managed Matt directly</span></figcaption></figure>
         <figure class="quote"><blockquote>"I had the pleasure of working closely with Matt, and I can confidently say that he is one of the most exceptional product managers I've encountered. His ability to navigate the complexities of product development while maintaining a clear focus on the user and business goals is truly remarkable. Beyond his technical prowess, Matt's leadership style fosters trust and collaboration."</blockquote><figcaption><b>Adrian Cireasa</b><span>Project Manager, Nickelodeon</span></figcaption></figure>
         <figure class="quote"><blockquote>"At Tubi, he demonstrated his ability to drive significant results with key partners like Amazon and Apple. He never shied away from a challenge, happily stepping up to lead when there was a vacuum, like shepherding the Vision Pro launch across the finish line."</blockquote><figcaption><b>David Golan</b><span>Senior Product Manager, Tubi</span></figcaption></figure>
@@ -638,12 +747,14 @@ html.reading { overflow: hidden; }
   var renderer;
   try {
     if (!window.THREE) throw new Error('no three');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) throw new Error('reduced motion');
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
   } catch (e) {
+    document.documentElement.classList.remove('on-desk');
     document.documentElement.classList.add('nogl');
     railBtns.forEach(function (b) {
       if (b.dataset.stop != null) b.addEventListener('click', function () {
-        var c = stage.querySelectorAll('.card')[+b.dataset.stop];
+        var c = stage.querySelector('.card[data-stop="' + b.dataset.stop + '"]');
         window.scrollTo({ top: c.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' });
       });
     });
@@ -799,12 +910,12 @@ html.reading { overflow: hidden; }
     g.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 1));
     crowdMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() } },
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uGain: { value: 1 } },
       vertexShader: [
-        'attribute vec3 aCol; attribute float aSeed; uniform float uTime; uniform float uPx; varying vec3 vCol; varying float vFade;',
+        'attribute vec3 aCol; attribute float aSeed; uniform float uTime; uniform float uPx; uniform float uGain; varying vec3 vCol; varying float vFade;',
         'void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0);',
         '  float flash = aSeed < 0.0 ? 0.0 : smoothstep(0.985, 1.0, sin(uTime * (0.6 + aSeed * 1.7) + aSeed * 90.0));',
-        '  vCol = aCol * (1.0 + flash * 5.0);',
+        '  vCol = aCol * uGain * (1.0 + flash * 5.0);',
         '  vFade = 1.0 - smoothstep(30.0, 80.0, -mv.z);',
         '  gl_PointSize = clamp(uPx * (aSeed < 0.0 ? 2.2 : 1.6 + flash * 2.5) * 22.0 / -mv.z, 1.0, 9.0);',
         '  gl_Position = projectionMatrix * mv; }'
@@ -889,25 +1000,31 @@ html.reading { overflow: hidden; }
   var RIM = V(BASKET, RIM_Y, 0);
 
   // jumbotron
+  var ledMat, LED_FAR = new THREE.Color(0xff8f3d), LED_NEAR = new THREE.Color(0xffba62);
   var JY = 13.5, JW = 7.6, JH = 4.4, SCREEN_Z = JW / 2 + 0.02;
   var jumboCv = document.createElement('canvas'); jumboCv.width = 2048; jumboCv.height = 1152;
   var jumboTex = new THREE.CanvasTexture(jumboCv);
   jumboTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  // the jumbotron shows the apps in order, newest job first
+  var LINEUP = ['icons/chronicle.png', 'icons/wnba.png', 'icons/nba.png', 'icons/tubi.png', 'icons/nick.png', 'icons/nickjr.png', 'icons/sbu.png'].map(function (src) {
+    var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { drawJumbo(); }; im.src = src; return im;
+  });
+  function jumboWords(g, W) {
+    g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.fillStyle = '#ffb03b'; g.font = '800 84px "Bricolage Grotesque", "Arial Black", sans-serif';
+    g.fillText('Tonight\u2019s lineup', W / 2, 92);
+    var size = 238, gap = 44;
+    LINEUP.forEach(function (im, i) { // four on top, three below
+      var row = i < 4 ? 0 : 1, n = row ? 3 : 4, k = row ? i - 4 : i;
+      if (im.complete && im.naturalWidth) g.drawImage(im, W / 2 - (n * size + (n - 1) * gap) / 2 + k * (size + gap), 164 + row * (size + 32), size, size);
+    });
+  }
   function drawJumbo() {
     var g = jumboCv.getContext('2d'), W = 1280, H = 720;
     g.setTransform(1.6, 0, 0, 1.6, 0, 0);
     var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#071230'); bg.addColorStop(1, '#0c1d4a');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#ffb03b'; g.font = '500 30px "JetBrains Mono", Menlo, monospace';
-    g.fillText('M A T T   E N G L E R   ·   P R O D U C T   M A T T A G E R', W / 2, 92);
-    g.fillStyle = '#ffffff'; g.font = '800 92px "Bricolage Grotesque", "Arial Black", sans-serif';
-    g.fillText('I see around corners.', W / 2, 250);
-    g.fillStyle = '#ffb03b';
-    g.fillText('Then I bring everyone', W / 2, 362);
-    g.fillText('else along.', W / 2, 474);
-    g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = '500 28px "JetBrains Mono", Menlo, monospace';
-    g.fillText('SENIOR TECHNICAL PM  ·  NBA  ·  TUBI  ·  NICKELODEON', W / 2, 610);
+    jumboWords(g, W);
     g.fillStyle = 'rgba(0,0,0,0.16)';
     for (var y = 0; y < H; y += 4) g.fillRect(0, y, W, 0.6);
     for (var x = 0; x < W; x += 4) g.fillRect(x, 0, 0.6, H);
@@ -918,15 +1035,15 @@ html.reading { overflow: hidden; }
   (function () {
     var grp = new THREE.Group(); grp.position.y = JY;
     grp.add(new THREE.Mesh(new THREE.BoxGeometry(JW, JH, JW), new THREE.MeshStandardMaterial({ color: 0x0b0e16, roughness: 0.5 })));
-    // dimmed just under the bloom threshold so the text stays crisp instead of glowing
-    var scr = new THREE.MeshBasicMaterial({ map: jumboTex, color: 0x969696 });
+    // dimmed so the icons keep their color and the screen does not glow
+    var scr = new THREE.MeshBasicMaterial({ map: jumboTex, color: 0xc0c0c0 });
     for (var i = 0; i < 4; i++) {
       var p = new THREE.Mesh(new THREE.PlaneGeometry(JW - 0.3, JH - 0.4), scr);
       var a = i * Math.PI / 2;
       p.position.set(Math.sin(a) * SCREEN_Z, 0, Math.cos(a) * SCREEN_Z);
       p.rotation.y = a; grp.add(p);
     }
-    var led = new THREE.MeshBasicMaterial({ color: 0xff8f3d });
+    var led = ledMat = new THREE.MeshBasicMaterial({ color: 0xffba62 });
     [JH / 2 + 0.12, -JH / 2 - 0.12].forEach(function (y) { var b = new THREE.Mesh(new THREE.BoxGeometry(JW + 0.2, 0.16, JW + 0.2), led); b.position.y = y; grp.add(b); });
     var lower = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.1, 5.4), new THREE.MeshStandardMaterial({ color: 0x0b0e16 })); lower.position.y = -JH / 2 - 1.0; grp.add(lower);
     var lowLed = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.14, 5.5), new THREE.MeshBasicMaterial({ color: 0x2b6cff })); lowLed.position.y = -JH / 2 - 1.62; grp.add(lowLed);
@@ -935,11 +1052,12 @@ html.reading { overflow: hidden; }
   })();
 
   // haze
+  var haze;
   (function () {
     var n = mobile ? 400 : 900, pos = new Float32Array(n * 3);
     for (var i = 0; i < n; i++) { pos[i * 3] = rnd(-30, 30); pos[i * 3 + 1] = rnd(0.5, 24); pos[i * 3 + 2] = rnd(-22, 22); }
     var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    arena.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffe9c4, size: 0.06, transparent: true, opacity: 0.5, depthWrite: false })));
+    arena.add(haze = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffe9c4, size: 0.06, transparent: true, opacity: 0.5, depthWrite: false })));
   })();
 
   // ball: pebbled leather with clean black channels
@@ -1204,6 +1322,266 @@ html.reading { overflow: hidden; }
   }
 
   // =====================================================================
+  // DESK: the see-through orange computer on white. Its screen opens
+  // Chronicle, then the arena, and the camera goes in through the glass.
+  // =====================================================================
+  var desk = new THREE.Scene(), deskCam = new THREE.PerspectiveCamera(28, 1, 1, 600);
+  var ORANGE = '#ff6a00', TILT = -0.05, SCR = V(0, 8.84, 0.5), SCR_W = 9.95, SCR_H = 7.62;
+  var mac = new THREE.Group(), macShadow;
+  // the arena at 8-bit size, shown on the computer's screen
+  var PIX_H = 120, pixRT = new THREE.WebGLRenderTarget(160, PIX_H, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+  var pixCam = new THREE.PerspectiveCamera(68, 4 / 3, 0.05, 400);
+  var PIXEL_GLSL = [
+    'float bayer(vec2 p){ p = mod(floor(p), 4.0); vec2 h = floor(p / 2.0), l = mod(p, 2.0);',
+    '  float a = mod(l.x * 2.0 + l.y * 3.0, 4.0), b = mod(h.x * 2.0 + h.y * 3.0, 4.0); return (a * 4.0 + b + 0.5) / 16.0; }',
+    'vec3 eightBit(vec3 c, vec2 cell){ c = clamp(c * 1.45 - 0.05, 0.0, 1.0); return floor(c * 6.0 + 0.2 + bayer(cell) * 0.6) / 6.0; }'
+  ].join('\n');
+
+  // ---------- what the computer shows: 128 x 96 big pixels ----------
+  var scrCv = document.createElement('canvas'); scrCv.width = 1024; scrCv.height = 768;
+  var scrTex = new THREE.CanvasTexture(scrCv);
+  scrTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  var screenMat = new THREE.ShaderMaterial({
+    uniforms: { tUi: { value: scrTex }, tArena: { value: pixRT.texture }, uOpen: { value: 0 }, uFrom: { value: new THREE.Vector4(0.7, 0.35, 0.05, 0.05) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: PIXEL_GLSL + [
+      '', 'uniform sampler2D tUi; uniform sampler2D tArena; uniform float uOpen; uniform vec4 uFrom; varying vec2 vUv;',
+      'void main(){ vec3 c = texture2D(tUi, vUv).rgb;',
+      '  vec2 g = vec2(160.0, 120.0), cell = floor(vUv * g), uv = (cell + 0.5) / g;',
+      // the arena window grows out of its icon in steps, the way old windows did
+      '  float k = floor(uOpen * 9.0) / 9.0; vec2 mid = mix(uFrom.xy, vec2(0.5), k), half_ = mix(uFrom.zw, vec2(0.5), k);',
+      '  vec2 d = abs(uv - mid) - half_; float inside = max(d.x, d.y);',
+      '  if (uOpen > 0.01 && inside <= 0.0) c = inside > -0.012 && k < 1.0 ? vec3(0.04) : eightBit(texture2D(tArena, uv).rgb, cell);',
+      '  gl_FragColor = vec4(c, 1.0); }'
+    ].join('\n')
+  });
+  var ARROW = ['X', 'XX', 'XoX', 'XooX', 'XoooX', 'XooooX', 'XoooooX', 'XooooooX', 'XoooooooX', 'XooooooooX', 'XoooooXXXXX', 'XooXooX', 'XoX XooX', 'XX  XooX', 'X    XooX', '     XooX', '      XX'];
+  var INKS = { k: '#0b0a0d', w: '#ffffff', o: '#ff6a00', d: '#c23f00', b: '#2f8cff', l: '#bfe5ff', p: '#8c3dff', y: '#ffd21f', g: '#7fd62a', e: '#2f9a3a', c: '#c3cad6' };
+  var ICONS = [
+    { name: 'Chronicle', x: 26, y: 27, art: ['kkkkkkkkkkkk', 'kwkkwkkwkkwk', 'kkkkkkkkkkkk', 'koooowooooooo'.slice(0, 11) + 'k', 'koooowwooook', 'koooowwwoook', 'koooowwooook', 'koooowoooook', 'kkkkkkkkkkkk', 'kwkkwkkwkkwk', 'kkkkkkkkkkkk'] },
+    { name: 'Arena', x: 78, y: 27, art: ['    kkkk    ', '  kkookokk  ', ' kookookook ', ' kookookook ', 'kooookooookk'.slice(0, 11) + 'k', 'kkkkkkkkkkkk', 'koookkoooook', ' kookookook ', ' kookookook ', '  kkookokk  ', '    kkkk    '] },
+    { name: 'Tubi', x: 26, y: 58, art: ['   k    k   ', '    k  k    ', 'kkkkkkkkkkkk', 'kppppppppppk', 'kpyppppppppk', 'kpyyypppppkk'.slice(0, 11) + 'k', 'kpyyyyypppwk', 'kpyyypppppkk'.slice(0, 11) + 'k', 'kpyppppppppk', 'kkkkkkkkkkkk', '  kk    kk  '] },
+    { name: 'Nick', x: 78, y: 58, art: ['kkkkkkkkkkkk', 'kggggggggggk', 'kgwggggggggk', 'kggggggggggk', 'kgkggkggkggk', 'kgkkgkgkkgkk', 'kgk kgk kgk ', ' k  kgk  k  ', '    kgk     ', '     k      ', '            '] }
+  ];
+  var scrState = '';
+  function px(g, x, y, w, h, f) { g.fillStyle = f; g.fillRect(x * 8, y * 8, w * 8, h * 8); }
+  function sprite(g, art, x, y, s, inks) {
+    art.forEach(function (row, j) { for (var i = 0; i < row.length; i++) if (row[i] !== ' ') px(g, x + i * s, y + j * s, s, s, inks[row[i]]); });
+  }
+  function label(g, t, x, y, size, f, align) { g.font = '400 ' + size + 'px "Jersey 10", "Courier New", monospace'; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = f; g.fillText(t, x * 8, y * 8); }
+  function win(g, x, y, w, h, title) {
+    px(g, x + 1, y + 1, w, h, INKS.k); px(g, x, y, w, h, INKS.k); px(g, x + 1, y + 1, w - 2, h - 2, INKS.w);
+    for (var i = 0; i < 3; i++) px(g, x + 2, y + 2 + i * 2, w - 4, 1, INKS.o);
+    g.font = '400 60px "Jersey 10", "Courier New", monospace';
+    var tw = Math.ceil(g.measureText(title).width / 8) + 4;
+    px(g, Math.round(x + w / 2 - tw / 2), y + 1, tw, 7, INKS.w);
+    label(g, title, x + w / 2, y + 7, 60, INKS.k, 'center');
+    px(g, x + 1, y + 8, w - 2, 1, INKS.k);
+  }
+  // one product goes in, client versions come out: the white-label work on the Chronicle card
+  function demoWindow(g, tick) {
+    win(g, 8, 12, 112, 78, 'chronicle');
+    var t = tick % 24, cols = [INKS.b, INKS.p, INKS.e];
+    function player(x, y, w, h, c) { px(g, x, y, w, h, INKS.k); px(g, x + 1, y + 1, w - 2, h - 2, c); var m = Math.round(x + w / 2) - 2, n = Math.round(y + h / 2) - 4; [1, 2, 3, 4, 3, 2, 1].forEach(function (k, i) { px(g, m, n + i, k, 1, INKS.w); }); }
+    player(15, 43, 32, 24, INKS.o);
+    cols.forEach(function (c, i) {
+      var y = 24 + i * 22, start = 2 + i * 4, k = Math.min(1, Math.max(0, (t - start) / 3));
+      for (var d = 0; d < 8; d++) if (d / 8 < k) px(g, 50 + d * 3, Math.round(lerp(54, y + 9, d / 7)), 2, 1, INKS.k);
+      if (k >= 1) player(78, y, 34, 18, c); else for (var q = 0; q < 34; q += 2) { px(g, 78 + q, y, 1, 1, INKS.c); px(g, 78 + q, y + 17, 1, 1, INKS.c); }
+    });
+  }
+  function drawScreen(sel, cx, cy, open, tick) {
+    var key = [sel, cx, cy, open, tick].join();
+    if (key === scrState) return;
+    scrState = key;
+    var g = scrCv.getContext('2d');
+    px(g, 0, 0, 128, 96, INKS.b); g.fillStyle = 'rgba(255,255,255,.3)';
+    for (var i = 0; i < 128; i += 2) for (var j = 0; j < 96; j += 2) g.fillRect((i + (j / 2) % 2) * 8, j * 8, 8, 8);
+    px(g, 0, 0, 128, 8, INKS.w); px(g, 0, 8, 128, 1, INKS.k);
+    label(g, 'File', 8, 6.5, 60, INKS.k); label(g, 'Edit', 22, 6.5, 60, INKS.k); label(g, 'View', 37, 6.5, 60, INKS.k); label(g, '2026', 121, 6.5, 60, INKS.k, 'right');
+    if (open >= 9) demoWindow(g, tick);
+    else {
+      win(g, 8, 12, 112, 78, 'my work');
+      ICONS.forEach(function (ic, n) {
+        var on = n === sel;
+        if (on) px(g, ic.x - 3, ic.y - 2, 30, 26, INKS.l);
+        sprite(g, ic.art, ic.x, ic.y - 1, 2, INKS);
+        g.font = '400 60px "Jersey 10", "Courier New", monospace';
+        var w = Math.ceil(g.measureText(ic.name).width / 8) + 2;
+        if (on) px(g, ic.x + 12 - Math.ceil(w / 2), ic.y + 22, w, 7, INKS.k);
+        label(g, ic.name, ic.x + 12, ic.y + 27.5, 60, on ? INKS.w : INKS.k, 'center');
+      });
+      if (open > 0) for (var z = Math.max(0, open - 3); z <= open; z++) { // zoom boxes, icon to window
+        var u = z / 9, a = ICONS[0], X = Math.round(lerp(a.x, 8, u)), Y = Math.round(lerp(a.y, 12, u)), W = Math.round(lerp(24, 112, u)), H = Math.round(lerp(22, 78, u));
+        px(g, X, Y, W, 1, INKS.k); px(g, X, Y + H - 1, W, 1, INKS.k); px(g, X, Y, 1, H, INKS.k); px(g, X + W - 1, Y, 1, H, INKS.k);
+      }
+      sprite(g, ARROW, cx, cy, 1, { X: INKS.k, o: INKS.w });
+    }
+    scrTex.needsUpdate = true;
+  }
+  if (document.fonts && document.fonts.load) document.fonts.load('60px "Jersey 10"').then(function () { scrState = ''; });
+
+  // ---------- the computer ----------
+  (function () {
+    var NT = mobile ? 96 : 144;
+    function lin(c) { return new THREE.Color(c).convertSRGBToLinear(); }
+    function shade(c, k) { return '#' + new THREE.Color(c).lerp(new THREE.Color(k > 0 ? '#ffffff' : '#000000'), Math.abs(k)).getHexString(); }
+    function stripes(a, b) {
+      var c = document.createElement('canvas'); c.width = 64; c.height = 8;
+      var g = c.getContext('2d'); g.fillStyle = a; g.fillRect(0, 0, 64, 8); g.fillStyle = b; g.fillRect(0, 0, 20, 8);
+      var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+    }
+    // a bright studio for the plastic to mirror
+    var room = new THREE.Scene(), env;
+    room.add(new THREE.Mesh(new THREE.BoxGeometry(40, 26, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.62, 0.63, 0.66), side: THREE.BackSide })));
+    [[0, 12.5, 0, 14, 0.4, 10, 7], [-19.5, 4, 4, 0.4, 12, 9, 6], [19.5, 5, -4, 0.4, 9, 12, 4], [4, 4, 19.5, 9, 8, 0.4, 3], [-8, 8, -19.5, 12, 4, 0.4, 4]].forEach(function (q) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(q[3], q[4], q[5]), new THREE.MeshBasicMaterial({ color: new THREE.Color(q[6], q[6], q[6]) }));
+      m.position.set(q[0], q[1], q[2]); room.add(m);
+    });
+    var pm = new THREE.PMREMGenerator(renderer); env = pm.fromScene(room, 0.03).texture; pm.dispose();
+    desk.background = new THREE.Color(0xffffff);
+    function plastic(c, o) {
+      var m = new THREE.MeshPhysicalMaterial({ color: lin(c), roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06, side: THREE.DoubleSide, envMap: env, envMapIntensity: 0.5 });
+      for (var k in o || {}) m[k] = o[k];
+      return m;
+    }
+    // a ring of points on a soft square; stacking rings makes every curved part
+    function ring(o) {
+      var out = [], h = (o.y1 - o.y0) / 2;
+      for (var i = 0; i < NT; i++) {
+        var t = i / NT * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+        var ux = Math.sign(c) * Math.pow(Math.abs(c), 2 / o.n), uy = Math.sign(s) * Math.pow(Math.abs(s), 2 / o.n), low = Math.max(0, -uy);
+        out.push([o.a * ux * (1 - (o.w || 0) * low * low), (o.y0 + o.y1) / 2 + h * uy - (o.arch || 0) * ux * ux * (uy > 0 ? uy : 0), o.z]);
+      }
+      return out;
+    }
+    function loft(rings, mat, uv) {
+      var p = [], f = [], u = [];
+      rings.forEach(function (R) { R.forEach(function (q) { p.push(q[0], q[1], q[2]); var w = uv ? uv(q) : [0, 0]; u.push(w[0], w[1]); }); });
+      for (var k = 0; k < rings.length - 1; k++) for (var i = 0; i < NT; i++) { var a = k * NT + i, b = k * NT + (i + 1) % NT; f.push(a, b, a + NT, b, b + NT, a + NT); }
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2));
+      g.setIndex(f); g.computeVertexNormals();
+      var m = new THREE.Mesh(g, mat); body.add(m); return m;
+    }
+    function range(n, fn) { var a = []; for (var i = 0; i < n; i++) a.push(fn(i / (n - 1))); return a; }
+    var body = new THREE.Group();
+    // t 0 = front edge, 1 = round back
+    function shellAt(t, k) {
+      var e = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (t - 0.42) / 0.58), 2.3)));
+      var a = 7.5 * lerp(1, 0.93, ss(0, 0.5, t)) * lerp(0.16, 1, e), y1 = lerp(5.4, 15.1 - 1.9 * ss(0.12, 1, t), e), y0 = lerp(4.2, 0.5 + ss(0.1, 1, t), e), cy = (y0 + y1) / 2;
+      return ring({ a: a * k, y0: cy + (y0 - cy) * k, y1: cy + (y1 - cy) * k, n: lerp(3.5, 2.3, ss(0, 0.75, t)), z: -t * 14.5, arch: 0.5 * (1 - t), w: 0.07 });
+    }
+    var glow = lin(ORANGE);
+    loft(range(40, function (t) { return shellAt(Math.pow(t, 0.9) * 0.93 + 0.02, 0.86); }), plastic(shade(ORANGE, 0.45), { roughness: 0.8, clearcoat: 0, emissive: glow, emissiveIntensity: 0.3 }));
+    var shell = loft(range(50, function (t) { return shellAt(Math.pow(t, 0.9), 1); }), plastic(ORANGE, { transparent: true, opacity: 0.74, emissive: glow, emissiveIntensity: 0.22, map: stripes('#ffffff', '#f1e6df') }), function (q) { return [Math.atan2(q[0], q[1] - 6) * 22, 0]; });
+    shell.renderOrder = 2;
+    loft([0, 0.12, 0.3, 0.5, 0.75, 1].map(function (k) {
+      var t = k * Math.PI / 2, q = 1 - 0.035 * (1 - Math.cos(t));
+      return ring({ a: 7.5 * q, y0: 7.8 - 7.3 * q, y1: 7.8 + 7.3 * q, n: 3.5, z: 0.42 * Math.sin(t), arch: 0.5, w: 0.07 });
+    }), plastic(ORANGE));
+    // white face, falling in toward the screen
+    var FZ = [[0, 0.42], [0.06, 0.62], [0.2, 0.78], [0.5, 0.86], [0.8, 0.82], [0.93, 0.66], [1, 0.36]];
+    function faceZ(k) { for (var i = 1; i < FZ.length; i++) if (k <= FZ[i][0]) return lerp(FZ[i - 1][1], FZ[i][1], ss(FZ[i - 1][0], FZ[i][0], k)); return 0.36; }
+    loft(range(33, function (k) {
+      var A = ring({ a: 7.2375, y0: 0.7555, y1: 14.8445, n: 3.5, arch: 0.5, w: 0.07, z: 0 }), B = ring({ a: 5.35, y0: 4.55, y1: 12.95, n: 7, arch: 0.12, z: 0 });
+      return A.map(function (q, i) { return [lerp(q[0], B[i][0], k), lerp(q[1], B[i][1], k), faceZ(k)]; });
+    }), plastic('#ffffff', { roughness: 0.4, clearcoat: 0.6, map: stripes('#e9edf2', '#d6dce4') }), function (q) { return [q[1] * 4.2, 0]; });
+    loft([0, 1].map(function (k) { return ring({ a: 5.35 - 0.42 * k, y0: 4.55 + 0.42 * k, y1: 12.95 - 0.42 * k, n: 7, arch: 0.12, z: 0.36 - 0.25 * k }); }), plastic('#141418', { roughness: 0.35 }));
+    // curved screen
+    var sgeo = new THREE.PlaneGeometry(SCR_W, SCR_H, 40, 30), sp = sgeo.attributes.position;
+    for (var i = 0; i < sp.count; i++) { var x = sp.getX(i) / 4.97, y = sp.getY(i) / 3.81; sp.setZ(i, 0.34 * (1 - (x * x + y * y) / 2)); }
+    var scr = new THREE.Mesh(sgeo, screenMat); scr.position.set(0, 8.74, 0.12); body.add(scr);
+    // disc slot, speakers, power light, handle, foot
+    function add(geo, mat, x, y, z, sx, sy, sz) { var m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx || 1, sy || 1, sz || 1); body.add(m); return m; }
+    add(new THREE.BoxGeometry(5.2, 0.95, 0.2), plastic('#dfe4ea', { roughness: 0.45 }), 0, 3.1, 0.86);
+    add(new THREE.BoxGeometry(4.7, 0.13, 0.24), plastic('#3a3f48'), 0, 3.2, 0.87);
+    var ballG = new THREE.SphereGeometry(1, 40, 24), dotG = new THREE.SphereGeometry(0.075, 8, 6), dots = [];
+    [-1, 1].forEach(function (k) {
+      add(ballG, plastic(ORANGE, { roughness: 0.3 }), k * 4.55, 2.85, 0.78, 1.25, 0.85, 0.2);
+      for (var a = -3; a <= 3; a++) for (var b = -2; b <= 2; b++) if (a * a / 13.7 + b * b / 6.8 <= 1) dots.push([k * 4.55 + a * 0.27, 2.85 + b * 0.27, 0.78 + 0.2 * Math.sqrt(Math.max(0, 1 - Math.pow(a * 0.27 / 1.25, 2) - Math.pow(b * 0.27 / 0.85, 2)))]);
+    });
+    var dm = new THREE.InstancedMesh(dotG, plastic(shade(ORANGE, -0.6)), dots.length), mx = new THREE.Matrix4();
+    dots.forEach(function (d, n) { dm.setMatrixAt(n, mx.makeTranslation(d[0], d[1], d[2])); }); body.add(dm);
+    add(new THREE.SphereGeometry(0.17, 16, 12), new THREE.MeshBasicMaterial({ color: lin('#5cc80f') }), 0, 1.85, 0.8);
+    var hc = new THREE.CatmullRomCurve3([[-3.6, 13.2], [-2.9, 14.3], [-1.6, 14.85], [0, 15], [1.6, 14.85], [2.9, 14.3], [3.6, 13.2]].map(function (q) { return V(q[0], q[1], -6.1); }));
+    add(new THREE.TubeGeometry(hc, 50, 0.62, 20), plastic(ORANGE), 0, 0, 0);
+    add(ballG, plastic(shade(ORANGE, -0.5), { roughness: 0.6 }), 0, 14, -6.1, 3.1, 0.5, 2.1);
+    add(new THREE.BoxGeometry(5, 0.8, 1.6), plastic(shade(ORANGE, 0.5), { roughness: 0.3 }), 0, 0.35, -1);
+    body.position.y = 0.1; mac.add(body); mac.userData.body = body; desk.add(mac);
+    // soft shadow on the white floor
+    var sc = document.createElement('canvas'); sc.width = sc.height = 256;
+    var g2 = sc.getContext('2d'), rg = g2.createRadialGradient(128, 128, 20, 128, 128, 128);
+    rg.addColorStop(0, 'rgba(20,20,30,.5)'); rg.addColorStop(0.45, 'rgba(20,20,30,.24)'); rg.addColorStop(1, 'rgba(20,20,30,0)');
+    g2.fillStyle = rg; g2.fillRect(0, 0, 256, 256);
+    macShadow = new THREE.Mesh(new THREE.PlaneGeometry(23, 25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+    macShadow.rotation.x = -Math.PI / 2; macShadow.position.set(0.6, 0, -6); mac.add(macShadow);
+    var sun = new THREE.DirectionalLight(0xffffff, 0.42); sun.position.set(-7, 18, 12); desk.add(sun);
+  })();
+
+  // ---------- where the computer sits ----------
+  // cx, cy: its middle on the page. hh, ww: how much of the page's height and width it may take.
+  var SPOTS = {
+    wide: { start: { cx: 0.71, cy: 0.52, hh: 0.68, ww: 0.42, yaw: 0.6, pitch: 0.2 }, chron: { cx: 0.27, cy: 0.52, hh: 0.62, ww: 0.36, yaw: -0.5, pitch: 0.16 } },
+    tall: { start: { cx: 0.5, cy: 0.62, hh: 0.4, ww: 0.74, yaw: 0.5, pitch: 0.2 }, chron: { cx: 0.46, cy: 0.205, hh: 0.21, ww: 0.6, yaw: -0.42, pitch: 0.16 } }
+  };
+  var spot = { cx: 0.5, cy: 0.5, yaw: 0, pitch: 0, dist: 60 }, deskP = 0, DIVE_SWAP = 0.72, scrPx = { x: 0, y: 0 }, _sv = V(0, 0, 0);
+  // how much of the screen's height fills the page when the camera reaches it
+  function glassH() { return Math.min(SCR_H * 0.93, SCR_W * 0.93 / camera.aspect); }
+  function spotAt(name) {
+    var s = SPOTS[innerWidth <= 760 || camera.aspect <= 1 ? 'tall' : 'wide'][name], tan = Math.tan(THREE.MathUtils.degToRad(deskCam.fov / 2));
+    var part = Math.min(s.hh, s.ww * camera.aspect * 15.5 / 18.5);
+    return { cx: s.cx, cy: s.cy, yaw: s.yaw, pitch: s.pitch, dist: 15.5 / (part * 2 * tan) };
+  }
+  function mix(a, b, k) { for (var n in spot) spot[n] = n === 'dist' ? Math.exp(lerp(Math.log(a[n]), Math.log(b[n]), k)) : lerp(a[n], b[n], k); }
+  function placeDesk(seg, p, ease) {
+    var dive = 0, w = innerWidth, h = innerHeight;
+    if (seg.id === 'desk') { mix(spotAt('start'), spotAt('start'), 0); spot.yaw += lerp(0.1, -0.06, p); }
+    else if (seg.id === 'turn') { var a = spotAt('start'); a.yaw -= 0.06; mix(a, spotAt('chron'), ss(0, 0.8, p)); }
+    else if (seg.id === 'chron') { mix(spotAt('chron'), spotAt('chron'), 0); spot.yaw += lerp(0, 0.08, p); }
+    else {
+      var c = spotAt('chron'), tan = Math.tan(THREE.MathUtils.degToRad(deskCam.fov / 2)); c.yaw += 0.08;
+      dive = ss(0.12, DIVE_SWAP, p);
+      mix(c, { cx: 0.5, cy: 0.5, yaw: 0, pitch: 0, dist: glassH() / (2 * tan) }, dive);
+    }
+    spot.yaw += (1 - ease) * 0.9; spot.dist *= 1 + (1 - ease) * 0.35;
+    mac.userData.body.rotation.x = TILT * (1 - dive);
+    _sv.set(0, lerp(7.8, SCR.y, dive), lerp(-3, SCR.z, dive));
+    deskCam.position.set(_sv.x + Math.sin(spot.yaw) * Math.cos(spot.pitch) * spot.dist, _sv.y + Math.sin(spot.pitch) * spot.dist, _sv.z + Math.cos(spot.yaw) * Math.cos(spot.pitch) * spot.dist);
+    deskCam.lookAt(_sv);
+    deskCam.aspect = w / h;
+    deskCam.setViewOffset(w, h, (0.5 - spot.cx) * w, (0.5 - spot.cy) * h, w, h);
+    deskCam.updateMatrixWorld();
+    _sv.set(SCR.x, SCR.y, SCR.z).project(deskCam);
+    scrPx.x = (_sv.x + 1) / 2 * w; scrPx.y = (1 - _sv.y) / 2 * h;
+  }
+  function renderDesk(seg, p, time, ease) {
+    placeDesk(seg, p, ease);
+    var q, home = [100, 74], A = ICONS[0], B = ICONS[1], openArena = 0;
+    function to(a, ic, k) { return [Math.round(lerp(a[0], ic.x + 10, k)), Math.round(lerp(a[1], ic.y + 9, k))]; }
+    if (seg.id === 'desk') { q = to(home, A, ss(0.1, 0.9, p)); drawScreen(p > 0.85 ? 0 : -1, q[0], q[1], 0, 0); }
+    else if (seg.id === 'turn') { q = to(home, A, 1); drawScreen(0, q[0], q[1], Math.floor(Math.min(1, p / 0.35) * 9), Math.floor(time * 5)); }
+    else if (seg.id === 'chron' || p < 0.06) drawScreen(0, 0, 0, 9, Math.floor(time * 5));
+    else { q = to([A.x + 10, A.y + 9], B, ss(0.06, 0.2, p)); drawScreen(p > 0.18 ? 1 : -1, q[0], q[1], 0, 0); openArena = Math.min(1, Math.max(0, (p - 0.22) / 0.16)); }
+    screenMat.uniforms.uOpen.value = openArena;
+    screenMat.uniforms.uFrom.value.set((B.x + 12) / 128, 1 - (B.y + 10) / 96, 0.09, 0.11);
+    if (openArena > 0) {
+      // same view as the page will have on the other side of the glass, so the swap lines up
+      pixCam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) * SCR_H / glassH()));
+      pixCam.aspect = SCR_W / SCR_H; pixCam.updateProjectionMatrix();
+      pixCam.position.copy(P); pixCam.lookAt(L);
+      // each crowd light covers one big pixel here, so it gets dimmer and the haze is left out
+      var u = crowdMat.uniforms, full = u.uPx.value;
+      u.uPx.value = 0.2; u.uGain.value = 0.4; haze.visible = false;
+      renderer.setRenderTarget(pixRT); renderer.render(arena, pixCam); renderer.setRenderTarget(null);
+      u.uPx.value = full; u.uGain.value = 1; haze.visible = true;
+    }
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.render(desk, deskCam);
+    renderer.outputEncoding = THREE.LinearEncoding;
+  }
+
+  // =====================================================================
   // POST
   // =====================================================================
   var composer = null, bloom = null, lens = null, renderPass = null;
@@ -1214,12 +1592,16 @@ html.reading { overflow: hidden; }
     bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.85, 0.55, 0.32);
     composer.addPass(bloom);
     lens = new THREE.ShaderPass({
-      uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVel: { value: 0 }, uVig: { value: 1 } },
+      uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVel: { value: 0 }, uVig: { value: 1 }, uCell: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: [
-        'uniform sampler2D tDiffuse; uniform float uTime; uniform float uVel; uniform float uVig; varying vec2 vUv;',
+        PIXEL_GLSL, 'uniform sampler2D tDiffuse; uniform float uTime; uniform float uVel; uniform float uVig; uniform float uCell; uniform vec2 uRes; varying vec2 vUv;',
         'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }',
-        'void main(){ vec2 c = vUv - 0.5; vec2 off = c * (0.0012 + uVel * 0.03);',
+        'void main(){',
+        // coming out of the computer: big pixels, measured from the middle, that shrink until the picture is sharp
+        '  if (uCell > 1.0) { vec2 cell = floor((vUv - 0.5) * uRes / uCell); vec2 at = (cell + 0.5) * uCell / uRes + 0.5;',
+        '    gl_FragColor = vec4(eightBit(texture2D(tDiffuse, at).rgb, cell + 400.0), 1.0); return; }',
+        '  vec2 c = vUv - 0.5; vec2 off = c * (0.0012 + uVel * 0.03);',
         '  vec3 col = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);',
         '  col *= mix(mix(0.55, 0.85, 1.0 - uVig), 1.0, smoothstep(0.85, 0.25, length(c)));',
         '  col += (hash(vUv * 900.0 + uTime) - 0.5) * 0.028;',
@@ -1233,20 +1615,24 @@ html.reading { overflow: hidden; }
   // TIMELINE
   // =====================================================================
   var SEGS = [
-    { id: 'hero', w: 0.6, hold: 0 },
+    { id: 'desk', w: 0.7, hold: 0 },
+    { id: 'turn', w: 1.0 },
+    { id: 'chron', w: 0.8, hold: 1 },
+    { id: 'dive', w: 2.0 },
+    { id: 'hero', w: 0.4 },
     { id: 'toCourt', w: 1.3 },
-    { id: 'court', w: 0.9, hold: 1 },
+    { id: 'court', w: 0.9, hold: 2 },
     { id: 'shot', w: 1.9 },
     { id: 'tun1', w: 1.0 },
-    { id: 'fire', w: 0.9, hold: 2 },
+    { id: 'fire', w: 0.9, hold: 3 },
     { id: 'tun2', w: 0.9 },
-    { id: 'vp', w: 0.9, hold: 3 },
+    { id: 'vp', w: 0.9, hold: 4 },
     { id: 'tun3', w: 1.0 },
     { id: 'splash', w: 1.1 },
     { id: 'nickIn', w: 0.7 },
-    { id: 'nick', w: 0.9, hold: 4 },
+    { id: 'nick', w: 0.9, hold: 5 },
     { id: 'nickMid', w: 0.8 },
-    { id: 'nick2', w: 0.9, hold: 5 },
+    { id: 'nick2', w: 0.9, hold: 6 },
     { id: 'out', w: 0.5 }
   ];
   (function () { var W = 0; SEGS.forEach(function (s) { s.f0 = W; W += s.w; }); SEGS.forEach(function (s) { s.f0 /= W; s.f1 = s.f0 + s.w / W; }); })();
@@ -1303,6 +1689,15 @@ html.reading { overflow: hidden; }
     camera.up.set(0, 1, 0);
     var id = seg.id;
     ballVisible = true;
+    if (id === 'desk' || id === 'turn' || id === 'chron') { P.set(0, 0, 0); L.set(0, 0, -1); return desk; }
+    if (id === 'dive') {
+      // the arena starts on the computer's screen, from high in the seats, and ends at the jumbotron
+      var qd = ss(0.2, 1, p);
+      bez(V(0, 19, 23), V(0, 17, 21), V(-0.25, JY + 1.5, SCREEN_Z + jumboDist() + 4), V(-0.25, JY, SCREEN_Z + jumboDist()), qd, P);
+      bez(V(0, 4, 0), V(0, 6, 0), V(0, JY, 0), V(0, JY, SCREEN_Z), qd, L);
+      ball.position.copy(B0);
+      return p < DIVE_SWAP ? desk : arena;
+    }
     if (id === 'hero') {
       var d = jumboDist();
       P.set(lerp(-0.25, 0.25, p), JY, SCREEN_Z + d + p * 0.6);
@@ -1370,7 +1765,7 @@ html.reading { overflow: hidden; }
 
   // ---------- era + year ----------
   function holdMid(k) { return (HOLDS[k].f0 + HOLDS[k].f1) / 2; }
-  var YEARS = [[0, 2026], [holdMid(1), 2025], [holdMid(2), 2024], [holdMid(3), 2023], [SEGS[segIndex('splash')].f0, 2023], [holdMid(4), 2023], [holdMid(5), 2019], [1, 2019]];
+  var YEARS = [[0, 2026], [holdMid(1), 2026], [holdMid(2), 2025], [holdMid(3), 2024], [holdMid(4), 2023], [SEGS[segIndex('splash')].f0, 2023], [holdMid(5), 2023], [holdMid(6), 2019], [1, 2019]];
   function yearAt(f) {
     for (var i = 1; i < YEARS.length; i++) if (f <= YEARS[i][0]) { var a = YEARS[i - 1], b = YEARS[i]; return Math.round(lerp(a[1], b[1], (f - a[0]) / Math.max(1e-6, b[0] - a[0]))); }
     return 2019;
@@ -1378,19 +1773,24 @@ html.reading { overflow: hidden; }
 
   // ---------- cards ----------
   var cardEls = [].slice.call(stage.querySelectorAll('.card'));
-  var cards = cardEls.map(function (el, k) {
-    return { el: el, hold: segIndex(HOLDS[k].id), style: el.dataset.style || 'zoom', vis: false };
+  var cards = cardEls.map(function (el) {
+    return { el: el, hold: segIndex(HOLDS[+el.dataset.stop].id), style: el.dataset.style || (el.classList.contains('jumbo') ? 'rise' : 'zoom'), vis: false, jumbo: el.classList.contains('jumbo') };
   });
   function placeCards(si, p) {
     var h = innerHeight;
-    for (var k = 1; k < cards.length; k++) {
+    for (var k = 0; k < cards.length; k++) {
       var c = cards[k], q = -1, mode = '';
-      if (si === c.hold) { q = 1; mode = 'hold'; }
+      if (si === c.hold || (c.jumbo && si < c.hold)) { q = 1; mode = 'hold'; }
       else if (si === c.hold - 1 && p > 0.45) { q = (p - 0.45) / 0.55; mode = 'in'; }
       else if (si === c.hold + 1 && p < 0.35) { q = p / 0.35; mode = 'out'; }
       if (q < 0) { if (c.vis) { c.el.style.visibility = 'hidden'; c.el.classList.remove('live'); c.vis = false; } continue; }
-      var s = 1, o = 1, dy = 0;
-      if (mode === 'in') {
+      var s = 1, o = 1, dy = 0, dx = 0;
+      if (c.style === 'window') {
+        // steps out of the computer's screen, and goes back in
+        var g = mode === 'in' ? easeOut(q) : mode === 'out' ? 1 - ss(0, 1, q) : 1, el = c.el;
+        s = 0.12 + 0.88 * g; dy = (1 - g) * (scrPx.y - el.offsetTop); dx = (1 - g) * (scrPx.x - el.offsetLeft - el.offsetWidth / 2);
+        o = ss(0, 0.25, g);
+      } else if (mode === 'in') {
         if (c.style === 'zoom') { s = 0.12 + 0.88 * easeOut(q); o = ss(0, 0.6, q); }
         else { dy = (1 - easeOut(q)) * h * 0.55; s = 0.92 + 0.08 * q; o = ss(0, 0.5, q); }
       } else if (mode === 'out') {
@@ -1400,7 +1800,7 @@ html.reading { overflow: hidden; }
       if (!c.vis) { c.el.style.visibility = 'visible'; c.vis = true; }
       c.el.classList.toggle('live', o > 0.85);
       c.el.style.opacity = o.toFixed(3);
-      c.el.style.transform = 'translateY(-50%) translateY(' + dy.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+      c.el.style.transform = 'translateY(-50%) translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
     }
   }
 
@@ -1542,7 +1942,7 @@ html.reading { overflow: hidden; }
   // LOOP
   // =====================================================================
   var clock = new THREE.Clock(), vel = 0, intro = reduce ? 1 : 0, elapsed = 0, lastScene = null, lastP = V(0, 0, 0);
-  var lastYear = '', lastEra = '', fogTmp = new THREE.Color();
+  var wasWhite = true, lastYear = '', lastEra = '', fogTmp = new THREE.Color();
   var BLOOM = { arena: [0.9, 0.5, 0.62], tunnel: [0.85, 0.55, 0.32], nick: [0.25, 0.4, 0.9] };
   function frame() {
     requestAnimationFrame(frame);
@@ -1570,6 +1970,11 @@ html.reading { overflow: hidden; }
       tunnelPose(tp); lastTunnelT = tp; scn = tunnel;
     }
     ball.visible = ballVisible;
+    var onDesk = scn === desk, white = onDesk && !(seg.id === 'dive' && p > 0.55);
+    if (white !== wasWhite) {
+      document.documentElement.classList.toggle('on-desk', white); wasWhite = white;
+      document.querySelector('meta[name="theme-color"]').content = white ? '#ffffff' : '#0f0c14';
+    }
     if (scn === arena && !reduce) ball.rotation.z += dt * (seg.id === 'shot' ? 9 : 1.2);
 
     intro = Math.min(1, intro + dt / 1.8);
@@ -1599,8 +2004,9 @@ html.reading { overflow: hidden; }
     if (scn === arena) crowdMat.uniforms.uTime.value = elapsed;
     if (scn === nick) { slimeMat.uniforms.uTime.value = elapsed; updateNick(elapsed); }
 
+    if (onDesk) renderDesk(seg, p, elapsed, ease);
     placeCards(at.i, p);
-    cue.style.opacity = seg.id === 'hero' ? (1 - p * 0.8).toFixed(2) : 0;
+    cue.style.opacity = seg.id === 'desk' ? (1 - p * 0.8).toFixed(2) : 0;
 
     // veil into the hoop
     var vo = 0;
@@ -1613,16 +2019,29 @@ html.reading { overflow: hidden; }
     else if (slimeShown) { slimeShown = false; slimeCv.style.visibility = 'hidden'; sg.clearRect(0, 0, slimeCv.width, slimeCv.height); }
 
     var yr = String(yearAt(current));
-    var er = scn === arena ? 'NBA' : scn === tunnel ? 'Tubi' : 'Nick';
+    var er = onDesk ? 'Chronicle' : scn === arena ? 'NBA' : scn === tunnel ? 'Tubi' : 'Nick';
     if (yr !== lastYear) { yearEl.textContent = yr; lastYear = yr; }
     if (er !== lastEra) { eraEl.textContent = er; lastEra = er; }
 
+    if (onDesk) return;
     if (composer) {
       renderPass.scene = scn;
       var bl = scn === arena ? BLOOM.arena : scn === tunnel ? BLOOM.tunnel : BLOOM.nick;
       bloom.strength = bl[0] + vel * 0.6 + (1 - ease) * 0.8; bloom.radius = bl[1]; bloom.threshold = bl[2];
+      // near the jumbotron only its light bars glow, so the white parts of the icons stay sharp
+      if (scn === arena) {
+        var away = seg.id === 'dive' || seg.id === 'hero' ? 0 : seg.id === 'toCourt' ? ss(0.3, 0.5, p) : 1;
+        bloom.threshold = lerp(0.765, bl[2], away); ledMat.color.copy(LED_NEAR).lerp(LED_FAR, away);
+      }
       lens.uniforms.uTime.value = elapsed; lens.uniforms.uVel.value = vel;
       lens.uniforms.uVig.value = scn === nick ? 0 : 1;
+      var cellPx = 0;
+      if (seg.id === 'dive') {
+        var big = innerHeight / (PIX_H * glassH() / SCR_H); // same size as the computer's pixels at the swap
+        cellPx = big / Math.pow(2, Math.floor((p - DIVE_SWAP) / (1 - DIVE_SWAP) * 4.5));
+        bloom.strength *= ss(DIVE_SWAP, 1, p);
+      }
+      lens.uniforms.uCell.value = cellPx; lens.uniforms.uRes.value.set(innerWidth, innerHeight);
       composer.render();
     } else {
       renderer.render(scn, camera);
