@@ -495,6 +495,8 @@ html.on-desk, .on-desk body { background: #fff; }
 .rest .wrap.contact { display: block; justify-items: normal; padding: 0; max-width: 46rem; box-shadow: 10px 10px 0 var(--black); }
 .contact .in { display: grid; justify-items: center; gap: 1.4rem; padding: clamp(1.6rem, 5vw, 3rem) clamp(1rem, 4vw, 2.4rem); }
 .contact h2 { font-size: clamp(3rem, 9vw, 5.2rem); }
+.contact p { text-wrap: balance; }
+@media (max-width: 560px) { .contact p br { display: none; } }
 .rest .mail { gap: 0.9rem; }
 .rest .mail code { font: 400 1.5rem/1 var(--pixel); border: 3px solid var(--black); border-radius: 0; padding: 0.5rem 0.8rem 0.6rem; }
 .rest footer { border-top: 4px solid var(--black); background: #fff; color: #2c2a33; line-height: 1.8; }
@@ -812,7 +814,7 @@ html.on-desk, .on-desk body { background: #fff; }
   <section class="band" id="contact">
     <div class="wrap contact win"><p class="bar"><span>Contact</span></p><div class="in">
       <h2>Let's talk corners.</h2>
-      <p>I'm looking at Director of Product and Senior PM roles in streaming, CTV, and AI products.</p>
+      <p>I'm looking at Director of Product and Senior PM roles in <br>streaming, CTV, and AI products.</p>
       <div class="mail">
         <code id="email">Matt@ProductMattager.com</code>
         <button class="btn" id="copy" type="button">Copy email</button>
