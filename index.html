@@ -359,15 +359,15 @@ html.reading { overflow: hidden; }
 html.on-desk, .on-desk body { background: #fff; }
 /* page furniture in ink while the page is white */
 .on-desk body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='34' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-8v2h2v4h2v4h-2v2h-4v-2h-2v-4h-2v-4h-2v2h-2v2h-2v2H0z' fill='%230b0a0d'/%3E%3Cpath d='M2 4h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-6v4h2v4h2v2h-2v-2h-2v-4h-2v-4h-2v2h-2v2H2z' fill='%23fff'/%3E%3C/svg%3E") 0 0, default; }
-.on-desk .topbar .brand, .on-desk .rail button.on { color: var(--black); }
-.on-desk .topbar .brand span { color: var(--pop); }
-.on-desk .rail button { color: #66626f; }
-.on-desk .rail button:hover, .on-desk .rail button:focus-visible { color: var(--black); }
-.on-desk .rail button.on .dot { background: var(--pop); border-color: var(--pop); }
-.on-desk .rail .dot { border-radius: 0; }
-.on-desk .rail .lbl, .on-desk .cue, .on-desk .gauge { font-family: var(--pixel); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.02em; text-transform: none; }
-.on-desk .topbar .btn, .on-desk .cue span, .on-desk .gauge { border: 3px solid var(--black); border-radius: 0; background: #fff; color: var(--black); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.on-desk .topbar .btn { background: #ff8a3d; font: 400 1.25rem/1 var(--pixel); padding: 0.5rem 0.8rem; }
+:is(.on-desk, .lower) .topbar .brand, :is(.on-desk, .lower) .rail button.on { color: var(--black); }
+:is(.on-desk, .lower) .topbar .brand span { color: var(--pop); }
+:is(.on-desk, .lower) .rail button { color: #66626f; }
+:is(.on-desk, .lower) .rail button:hover, :is(.on-desk, .lower) .rail button:focus-visible { color: var(--black); }
+:is(.on-desk, .lower) .rail button.on .dot { background: var(--pop); border-color: var(--pop); }
+:is(.on-desk, .lower) .rail .dot { border-radius: 0; }
+:is(.on-desk, .lower) .rail .lbl, .on-desk .cue, .on-desk .gauge { font-family: var(--pixel); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.02em; text-transform: none; }
+:is(.on-desk, .lower) .topbar .btn, .on-desk .cue span, .on-desk .gauge { border: 3px solid var(--black); border-radius: 0; background: #fff; color: var(--black); backdrop-filter: none; -webkit-backdrop-filter: none; }
+:is(.on-desk, .lower) .topbar .btn { background: #ff8a3d; font: 400 1.25rem/1 var(--pixel); padding: 0.5rem 0.8rem; }
 .on-desk .gauge b { font-weight: 400; color: #b83c00; }
 .on-desk .cue span { padding: 0.45rem 0.8rem; }
 .on-desk :focus-visible { outline-color: var(--black); }
@@ -390,6 +390,131 @@ html.on-desk, .on-desk body { background: #fff; }
   .window p { font-size: 0.86rem; line-height: 1.42; }
   .window .tags { display: none; }
 }
+
+/* ---------- below the journey: the same desktop, on paper ---------- */
+.rest { background: #fff; color: var(--black); cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='34' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-8v2h2v4h2v4h-2v2h-4v-2h-2v-4h-2v-4h-2v2h-2v2h-2v2H0z' fill='%230b0a0d'/%3E%3Cpath d='M2 4h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-6v4h2v4h2v2h-2v-2h-2v-4h-2v-4h-2v2h-2v2H2z' fill='%23fff'/%3E%3C/svg%3E") 0 0, default; --rule: var(--black); --blue: #2f8bff; --rust: #b83c00; }
+.rest::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; background: conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0) 0 0 / 16px 16px; }
+.rest .band { border-top: 4px solid var(--black); }
+.rest .band:first-child { border-top: 0; box-shadow: none; }
+.rest .wrap { gap: 2.4rem; }
+.rest p { color: #2c2a33; }
+.rest h2 { font: 400 clamp(2.7rem, 6vw, 4.6rem)/0.9 var(--pixel); letter-spacing: 0; margin: 0; }
+.rest h2 em { font-style: normal; color: var(--pop); }
+.rest h3 { font: 400 1.75rem/0.95 var(--pixel); letter-spacing: 0; }
+.rest .head p { font-size: 1.08rem; }
+.rest :focus-visible { outline: 3px solid var(--black); outline-offset: 4px; }
+.win { background: #fff; color: var(--black); border: 4px solid var(--black); border-radius: 0; box-shadow: 6px 6px 0 var(--black); padding: 0; min-width: 0; }
+.win > .bar {
+  display: block; margin: 0; padding: 0.2rem 0 0.25rem; max-width: none; border-bottom: 4px solid var(--black); text-align: center;
+  font: 400 1.3rem/1 var(--pixel); color: var(--black);
+  background: repeating-linear-gradient(var(--stripe, var(--pop)) 0 3px, #fff 3px 6px) 5px 50% / calc(100% - 10px) 15px no-repeat;
+}
+.win > .bar span { background: #fff; padding: 0 0.6rem; }
+.rest .tag { border: 2px solid var(--black); border-radius: 0; color: var(--black); background: #fff; font: 400 1.1rem/1 var(--pixel); letter-spacing: 0.01em; padding: 0.15rem 0.45rem 0.2rem; }
+.rest .btn, .rest .btn.ghost { border: 3px solid var(--black); border-radius: 0; background: #fff; color: var(--black); font: 400 1.4rem/1 var(--pixel); padding: 0.55rem 0.95rem 0.6rem; box-shadow: 3px 3px 0 var(--black); }
+.rest .btn:not(.ghost) { background: #ff8a3d; }
+.rest .btn:hover { transform: none; background: var(--black); color: #fff; border-color: var(--black); box-shadow: 3px 3px 0 var(--black); }
+.rest .btn:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* videos */
+.vids { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.vid { display: flex; flex-direction: column; font: inherit; text-align: left; cursor: pointer; transition: transform .12s steps(2), box-shadow .12s steps(2); }
+.vid:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--black); }
+.vid:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--black); }
+.vid:nth-child(4n+2) { --stripe: #2f8bff; } .vid:nth-child(4n+3) { --stripe: #ff3d8b; } .vid:nth-child(4n) { --stripe: #5fd01f; }
+.vid .shot { position: relative; display: block; border-bottom: 4px solid var(--black); }
+.vid .shot img { display: block; width: 100%; height: auto; }
+.vid .play { position: absolute; right: -4px; bottom: -4px; width: 48px; height: 48px; padding: 9px 8px 9px 12px; background: #ff8a3d; border: 4px solid var(--black); }
+.vid:hover .play { background: var(--pop); }
+.vid .cap { display: grid; gap: 0.35rem; padding: 0.8rem 0.9rem 1rem; }
+.vid .cap b { font: 400 1.6rem/0.95 var(--pixel); }
+.vid .cap span { font-size: 0.92rem; line-height: 1.45; color: #2c2a33; }
+.player { margin: auto; padding: 0; overflow: hidden; width: min(94vw, calc((100dvh - 90px) * 0.5625)); }
+.player::backdrop { background: rgba(11, 10, 13, 0.72); }
+.player > .bar { position: relative; padding: 0.5rem 3rem; }
+.player video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #fff; }
+#player-close { position: absolute; left: 8px; top: 50%; width: 28px; height: 28px; margin-top: -14px; padding: 0; border: 3px solid var(--black); background: linear-gradient(45deg, transparent 44%, var(--black) 0 56%, transparent 0), linear-gradient(-45deg, transparent 44%, var(--black) 0 56%, transparent 0), #fff; cursor: pointer; }
+#player-close:hover { background-color: #ff8a3d; }
+
+/* a single video gets the full width; the row returns when there are more */
+@media (min-width: 761px) {
+  .vids:has(> .vid:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .vid:only-child { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); }
+  .vid:only-child > .bar { grid-column: 1 / -1; }
+  .vid:only-child .shot { border-bottom: 0; border-right: 4px solid var(--black); }
+  .vid:only-child .cap { align-content: center; gap: 1rem; padding: 2rem clamp(1.5rem, 4vw, 3.5rem); }
+  .vid:only-child .cap b { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 0.9; }
+  .vid:only-child .cap span { font-size: 1.15rem; }
+  .vid:only-child .play { right: 0; bottom: 0; width: 72px; height: 72px; border-width: 4px 0 0 4px; padding: 15px 13px 15px 18px; }
+}
+@media (max-width: 760px) {
+  .vids:has(> .vid:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .vid:only-child .cap b { font-size: 1.9rem; }
+  .vid:only-child .cap span { display: block; font-size: 1rem; }
+  .vid:only-child .play { width: 56px; height: 56px; padding: 11px 10px 11px 14px; }
+}
+
+/* building: windows on the blue desktop */
+#building { background: var(--blue); }
+#building .grid { gap: 1.4rem; }
+.rest .proj { display: block; padding: 0; background: #fff; border: 4px solid var(--black); border-radius: 0; }
+.proj .in { display: grid; align-content: start; gap: 0.7rem; padding: 1rem 1.1rem 1.2rem; }
+.proj .name { display: flex; align-items: center; gap: 0.8rem; }
+.pix { width: 48px; height: 48px; flex: none; }
+.rest .proj a { justify-self: start; color: var(--rust); font: 400 1.35rem/1 var(--pixel); }
+
+/* about */
+.rest .about { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.7fr); align-items: center; }
+.about .me { display: block; width: 100%; height: auto; }
+.about h2 { margin-bottom: 1rem; }
+.rest .about p { font-size: 1.08rem; }
+.rest .about h2 + p { margin-top: 1rem; }
+.rest .stats li { border-top: 4px solid var(--black); }
+.rest .stats b { font: 400 3.4rem/0.8 var(--pixel); color: var(--pop); }
+.rest .stats span { font-size: 0.95rem; color: #2c2a33; }
+
+/* recommendations */
+#praise { background: #fff1e6; }
+.quotes-big, .quotes { gap: 1.4rem; }
+.quotes-big + .quotes { margin-top: -1rem; }
+.rest .quote { background: #fff; border: 4px solid var(--black); border-radius: 0; padding: 1.2rem 1.3rem; }
+.rest .quote.feature { padding: clamp(1.3rem, 3vw, 2rem); }
+.rest .quote blockquote { color: var(--black); opacity: 1; }
+.rest .quote figcaption { border-top: 3px solid var(--black); }
+.rest .quote b { font: 400 1.6rem/1 var(--pixel); }
+.rest .quote span { font-size: 0.9rem; color: #4a4652; }
+
+/* contact: a dialog box on orange */
+#contact { background: #ff8a3d; }
+
+.lower .topbar .brand { background: #fff; border: 3px solid var(--black); padding: 0.45rem 0.7rem; font: 400 1.25rem/1 var(--pixel); }
+.lower .rail button { color: var(--black); }
+.rest .wrap.contact { display: block; justify-items: normal; padding: 0; max-width: 46rem; box-shadow: 10px 10px 0 var(--black); }
+.contact .in { display: grid; justify-items: center; gap: 1.4rem; padding: clamp(1.6rem, 5vw, 3rem) clamp(1rem, 4vw, 2.4rem); }
+.contact h2 { font-size: clamp(3rem, 9vw, 5.2rem); }
+.rest .mail { gap: 0.9rem; }
+.rest .mail code { font: 400 1.5rem/1 var(--pixel); border: 3px solid var(--black); border-radius: 0; padding: 0.5rem 0.8rem 0.6rem; }
+.rest footer { border-top: 4px solid var(--black); background: #fff; color: #2c2a33; line-height: 1.8; }
+@media (min-width: 761px) and (max-width: 1300px) { .rest .band { padding-left: 64px; padding-right: 40px; } }
+@media (max-width: 1000px) {
+  .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rest .about { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .rest .stats { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .lower .rail { display: none; }
+  .rest .band { padding-left: 16px; padding-right: 22px; }
+  .rest .about { grid-template-columns: 1fr; }
+  .about .me { width: min(70%, 17rem); margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .vids { gap: 0.9rem; }
+  .vid .cap { padding: 0.6rem 0.65rem 0.8rem; }
+  .vid .cap b { font-size: 1.35rem; }
+  .vid .cap span { display: none; }
+  .vid .play { width: 38px; height: 38px; padding: 6px 5px 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .vid, .vid:hover, .vid:active { transition: none; transform: none; } }
 </style>
 
 </head>
@@ -415,6 +540,7 @@ html.on-desk, .on-desk body { background: #fff; }
     <li><button data-stop="4"><span class="dot"></span><span class="lbl">Vision Pro</span></button></li>
     <li><button data-stop="5"><span class="dot"></span><span class="lbl">Nick</span></button></li>
     <li><button data-stop="6"><span class="dot"></span><span class="lbl">Super Brawl</span></button></li>
+    <li><button data-jump="videos"><span class="dot"></span><span class="lbl">Videos</span></button></li>
     <li><button data-jump="building"><span class="dot"></span><span class="lbl">Building</span></button></li>
     <li><button data-jump="about"><span class="dot"></span><span class="lbl">About</span></button></li>
     <li><button data-jump="contact"><span class="dot"></span><span class="lbl">Contact</span></button></li>
@@ -594,31 +720,46 @@ html.on-desk, .on-desk body { background: #fff; }
 
 <div class="spacer" id="spacer" aria-hidden="true"></div>
 
-<div class="rest">
+<div class="rest" id="rest">
+  <section class="band" id="videos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Build it with AI. <em>I'll show you how.</em></h2>
+        <p>Short videos, one thing to try in each.</p>
+      </div>
+      <div class="vids">
+        <button class="vid win" type="button" data-video="videos/fix-a-poster.mp4" data-title="Edit a flat image">
+          <span class="bar"><span>0:48</span></span>
+          <span class="shot"><img src="videos/fix-a-poster.jpg" width="720" height="840" loading="lazy" alt=""><svg class="play" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M0 0h3v1h2v1h2v1h1v1h1v3h-1v1h-1v1h-2v1h-2v1h-3z"/><path fill="#fff" d="M1 1h2v1h2v1h2v1h1v3h-1v1h-2v1h-2v1h-2z"/></svg></span>
+          <span class="cap"><b>Edit a flat image</b><span>Change the words and the picture without the original file.</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="building">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Building</p>
         <h2>Problems I solved anyway</h2>
       </div>
       <div class="grid">
-        <article class="proj"><span class="status">Agent</span><h3>Jira Story Generator</h3><p>Reads Figma files and writes structured Jira stories.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">Figma</span><span class="tag">Jira</span></div></article>
-        <article class="proj"><span class="status">In progress</span><h3>Jira Response Tracker</h3><p>Finds Jira threads that still wait for an answer.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">Async Workflows</span></div></article>
-        <article class="proj"><span class="status">Agent</span><h3>Digital Chief of Staff</h3><p>A personal AI coach for planning and priorities.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">Personal OS</span></div></article>
-        <article class="proj"><span class="status">Live</span><h3>SwiftRead</h3><p>A speed-reading web app.</p><div class="tags"><span class="tag">Web App</span></div><a href="https://swift-read.netlify.app/" target="_blank" rel="noopener">Visit site →</a></article>
-        <article class="proj"><span class="status">Shortcut</span><h3>TempPhoto</h3><p>An iOS Shortcut that deletes photos after a set time.</p><div class="tags"><span class="tag">iOS</span><span class="tag">Automation</span></div></article>
-        <article class="proj"><span class="status">Live</span><h3>Vesper Standard Time</h3><p>A different fix for daylight saving time: clocks shift about 20 seconds a night.</p><div class="tags"><span class="tag">Original Concept</span><span class="tag">Web App</span></div><a href="https://vesperstandardtime.com/" target="_blank" rel="noopener">Visit site →</a></article>
-        <article class="proj"><span class="status">Live</span><h3>AERO 16</h3><p>A daily grid logic puzzle that explains wrong answers and counts your streak.</p><div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind</span></div><a href="https://aero-16.netlify.app/" target="_blank" rel="noopener">Visit site →</a></article>
-        <article class="proj"><span class="status">In progress</span><h3>Krisys</h3><p>A Twitch extension. Debaters' arguments go to Claude, which breaks them down live.</p><div class="tags"><span class="tag">Twitch</span><span class="tag">Claude API</span><span class="tag">Whisper API</span></div></article>
-        <article class="proj"><span class="status">In progress</span><h3>FamilyTime</h3><p>Time-of-day limits, per-app controls, and usage views for parents on iOS.</p><div class="tags"><span class="tag">iOS</span><span class="tag">SwiftUI</span><span class="tag">FamilyControls</span></div></article>
+        <article class="proj win"><p class="bar"><span>Agent</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M2 0h7v1h-7z"/><path fill="#0b0a0d" d="M2 1h1v1h-1z"/><path fill="#fff" d="M3 1h5v1h-5z"/><path fill="#0b0a0d" d="M8 1h2v1h-2z"/><path fill="#0b0a0d" d="M2 2h1v1h-1z"/><path fill="#fff" d="M3 2h5v1h-5z"/><path fill="#0b0a0d" d="M8 2h3v1h-3z"/><path fill="#0b0a0d" d="M2 3h1v1h-1z"/><path fill="#fff" d="M3 3h7v1h-7z"/><path fill="#0b0a0d" d="M10 3h1v1h-1z"/><path fill="#0b0a0d" d="M2 4h1v1h-1z"/><path fill="#fff" d="M3 4h1v1h-1z"/><path fill="#2f8bff" d="M4 4h5v1h-5z"/><path fill="#fff" d="M9 4h1v1h-1z"/><path fill="#0b0a0d" d="M10 4h1v1h-1z"/><path fill="#0b0a0d" d="M2 5h1v1h-1z"/><path fill="#fff" d="M3 5h7v1h-7z"/><path fill="#0b0a0d" d="M10 5h1v1h-1z"/><path fill="#0b0a0d" d="M2 6h1v1h-1z"/><path fill="#fff" d="M3 6h1v1h-1z"/><path fill="#2f8bff" d="M4 6h5v1h-5z"/><path fill="#fff" d="M9 6h1v1h-1z"/><path fill="#0b0a0d" d="M10 6h1v1h-1z"/><path fill="#0b0a0d" d="M2 7h1v1h-1z"/><path fill="#fff" d="M3 7h7v1h-7z"/><path fill="#0b0a0d" d="M10 7h1v1h-1z"/><path fill="#0b0a0d" d="M2 8h1v1h-1z"/><path fill="#fff" d="M3 8h1v1h-1z"/><path fill="#ff7a1a" d="M4 8h3v1h-3z"/><path fill="#fff" d="M7 8h3v1h-3z"/><path fill="#0b0a0d" d="M10 8h1v1h-1z"/><path fill="#0b0a0d" d="M2 9h1v1h-1z"/><path fill="#fff" d="M3 9h7v1h-7z"/><path fill="#0b0a0d" d="M10 9h1v1h-1z"/><path fill="#0b0a0d" d="M2 10h9v1h-9z"/></svg><h3>Jira Story Generator</h3></div><p>Reads Figma files and writes structured Jira stories.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">Figma</span><span class="tag">Jira</span></div></div></article>
+        <article class="proj win"><p class="bar"><span>In progress</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M1 0h10v1h-10z"/><path fill="#0b0a0d" d="M0 1h1v1h-1z"/><path fill="#ff3d8b" d="M1 1h10v1h-10z"/><path fill="#0b0a0d" d="M11 1h1v1h-1z"/><path fill="#0b0a0d" d="M0 2h1v1h-1z"/><path fill="#ff3d8b" d="M1 2h1v1h-1z"/><path fill="#fff" d="M2 2h2v1h-2z"/><path fill="#ff3d8b" d="M4 2h1v1h-1z"/><path fill="#fff" d="M5 2h2v1h-2z"/><path fill="#ff3d8b" d="M7 2h1v1h-1z"/><path fill="#fff" d="M8 2h2v1h-2z"/><path fill="#ff3d8b" d="M10 2h1v1h-1z"/><path fill="#0b0a0d" d="M11 2h1v1h-1z"/><path fill="#0b0a0d" d="M0 3h1v1h-1z"/><path fill="#ff3d8b" d="M1 3h1v1h-1z"/><path fill="#fff" d="M2 3h2v1h-2z"/><path fill="#ff3d8b" d="M4 3h1v1h-1z"/><path fill="#fff" d="M5 3h2v1h-2z"/><path fill="#ff3d8b" d="M7 3h1v1h-1z"/><path fill="#fff" d="M8 3h2v1h-2z"/><path fill="#ff3d8b" d="M10 3h1v1h-1z"/><path fill="#0b0a0d" d="M11 3h1v1h-1z"/><path fill="#0b0a0d" d="M0 4h1v1h-1z"/><path fill="#ff3d8b" d="M1 4h10v1h-10z"/><path fill="#0b0a0d" d="M11 4h1v1h-1z"/><path fill="#0b0a0d" d="M0 5h1v1h-1z"/><path fill="#ff3d8b" d="M1 5h10v1h-10z"/><path fill="#0b0a0d" d="M11 5h1v1h-1z"/><path fill="#0b0a0d" d="M1 6h3v1h-3z"/><path fill="#ff3d8b" d="M4 6h3v1h-3z"/><path fill="#0b0a0d" d="M7 6h4v1h-4z"/><path fill="#0b0a0d" d="M3 7h1v1h-1z"/><path fill="#ff3d8b" d="M4 7h2v1h-2z"/><path fill="#0b0a0d" d="M6 7h1v1h-1z"/><path fill="#0b0a0d" d="M3 8h1v1h-1z"/><path fill="#ff3d8b" d="M4 8h1v1h-1z"/><path fill="#0b0a0d" d="M5 8h1v1h-1z"/><path fill="#0b0a0d" d="M3 9h2v1h-2z"/></svg><h3>Jira Response Tracker</h3></div><p>Finds Jira threads that still wait for an answer.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">Async Workflows</span></div></div></article>
+        <article class="proj win"><p class="bar"><span>Agent</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M4 1h4v1h-4z"/><path fill="#0b0a0d" d="M3 2h2v1h-2z"/><path fill="#0b0a0d" d="M7 2h2v1h-2z"/><path fill="#0b0a0d" d="M1 3h10v1h-10z"/><path fill="#0b0a0d" d="M0 4h1v1h-1z"/><path fill="#ff7a1a" d="M1 4h10v1h-10z"/><path fill="#0b0a0d" d="M11 4h1v1h-1z"/><path fill="#0b0a0d" d="M0 5h1v1h-1z"/><path fill="#ff7a1a" d="M1 5h10v1h-10z"/><path fill="#0b0a0d" d="M11 5h1v1h-1z"/><path fill="#0b0a0d" d="M0 6h5v1h-5z"/><path fill="#ffd83d" d="M5 6h2v1h-2z"/><path fill="#0b0a0d" d="M7 6h5v1h-5z"/><path fill="#0b0a0d" d="M0 7h1v1h-1z"/><path fill="#ff7a1a" d="M1 7h4v1h-4z"/><path fill="#0b0a0d" d="M5 7h2v1h-2z"/><path fill="#ff7a1a" d="M7 7h4v1h-4z"/><path fill="#0b0a0d" d="M11 7h1v1h-1z"/><path fill="#0b0a0d" d="M0 8h1v1h-1z"/><path fill="#ff7a1a" d="M1 8h10v1h-10z"/><path fill="#0b0a0d" d="M11 8h1v1h-1z"/><path fill="#0b0a0d" d="M0 9h1v1h-1z"/><path fill="#ff7a1a" d="M1 9h10v1h-10z"/><path fill="#0b0a0d" d="M11 9h1v1h-1z"/><path fill="#0b0a0d" d="M1 10h10v1h-10z"/></svg><h3>Digital Chief of Staff</h3></div><p>A personal AI coach for planning and priorities.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">Personal OS</span></div></div></article>
+        <article class="proj win"><p class="bar"><span>Live</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M1 1h4v1h-4z"/><path fill="#0b0a0d" d="M7 1h4v1h-4z"/><path fill="#0b0a0d" d="M0 2h1v1h-1z"/><path fill="#fff" d="M1 2h4v1h-4z"/><path fill="#0b0a0d" d="M5 2h2v1h-2z"/><path fill="#fff" d="M7 2h4v1h-4z"/><path fill="#0b0a0d" d="M11 2h1v1h-1z"/><path fill="#0b0a0d" d="M0 3h1v1h-1z"/><path fill="#fff" d="M1 3h1v1h-1z"/><path fill="#5fd01f" d="M2 3h2v1h-2z"/><path fill="#fff" d="M4 3h1v1h-1z"/><path fill="#0b0a0d" d="M5 3h2v1h-2z"/><path fill="#fff" d="M7 3h1v1h-1z"/><path fill="#5fd01f" d="M8 3h2v1h-2z"/><path fill="#fff" d="M10 3h1v1h-1z"/><path fill="#0b0a0d" d="M11 3h1v1h-1z"/><path fill="#0b0a0d" d="M0 4h1v1h-1z"/><path fill="#fff" d="M1 4h4v1h-4z"/><path fill="#0b0a0d" d="M5 4h2v1h-2z"/><path fill="#fff" d="M7 4h4v1h-4z"/><path fill="#0b0a0d" d="M11 4h1v1h-1z"/><path fill="#0b0a0d" d="M0 5h1v1h-1z"/><path fill="#fff" d="M1 5h1v1h-1z"/><path fill="#5fd01f" d="M2 5h2v1h-2z"/><path fill="#fff" d="M4 5h1v1h-1z"/><path fill="#0b0a0d" d="M5 5h2v1h-2z"/><path fill="#fff" d="M7 5h1v1h-1z"/><path fill="#5fd01f" d="M8 5h2v1h-2z"/><path fill="#fff" d="M10 5h1v1h-1z"/><path fill="#0b0a0d" d="M11 5h1v1h-1z"/><path fill="#0b0a0d" d="M0 6h1v1h-1z"/><path fill="#fff" d="M1 6h4v1h-4z"/><path fill="#0b0a0d" d="M5 6h2v1h-2z"/><path fill="#fff" d="M7 6h4v1h-4z"/><path fill="#0b0a0d" d="M11 6h1v1h-1z"/><path fill="#0b0a0d" d="M0 7h1v1h-1z"/><path fill="#fff" d="M1 7h1v1h-1z"/><path fill="#5fd01f" d="M2 7h2v1h-2z"/><path fill="#fff" d="M4 7h1v1h-1z"/><path fill="#0b0a0d" d="M5 7h2v1h-2z"/><path fill="#fff" d="M7 7h1v1h-1z"/><path fill="#5fd01f" d="M8 7h2v1h-2z"/><path fill="#fff" d="M10 7h1v1h-1z"/><path fill="#0b0a0d" d="M11 7h1v1h-1z"/><path fill="#0b0a0d" d="M0 8h1v1h-1z"/><path fill="#fff" d="M1 8h4v1h-4z"/><path fill="#0b0a0d" d="M5 8h2v1h-2z"/><path fill="#fff" d="M7 8h4v1h-4z"/><path fill="#0b0a0d" d="M11 8h1v1h-1z"/><path fill="#0b0a0d" d="M0 9h4v1h-4z"/><path fill="#fff" d="M4 9h1v1h-1z"/><path fill="#0b0a0d" d="M5 9h2v1h-2z"/><path fill="#fff" d="M7 9h1v1h-1z"/><path fill="#0b0a0d" d="M8 9h4v1h-4z"/><path fill="#0b0a0d" d="M4 10h4v1h-4z"/></svg><h3>SwiftRead</h3></div><p>A speed-reading web app.</p><div class="tags"><span class="tag">Web App</span></div><a href="https://swift-read.netlify.app/" target="_blank" rel="noopener">Visit site</a></div></article>
+        <article class="proj win"><p class="bar"><span>Shortcut</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M0 0h12v1h-12z"/><path fill="#0b0a0d" d="M0 1h1v1h-1z"/><path fill="#fff" d="M1 1h10v1h-10z"/><path fill="#0b0a0d" d="M11 1h1v1h-1z"/><path fill="#0b0a0d" d="M0 2h1v1h-1z"/><path fill="#fff" d="M1 2h1v1h-1z"/><path fill="#2f8bff" d="M2 2h8v1h-8z"/><path fill="#fff" d="M10 2h1v1h-1z"/><path fill="#0b0a0d" d="M11 2h1v1h-1z"/><path fill="#0b0a0d" d="M0 3h1v1h-1z"/><path fill="#fff" d="M1 3h1v1h-1z"/><path fill="#2f8bff" d="M2 3h5v1h-5z"/><path fill="#ffd83d" d="M7 3h2v1h-2z"/><path fill="#2f8bff" d="M9 3h1v1h-1z"/><path fill="#fff" d="M10 3h1v1h-1z"/><path fill="#0b0a0d" d="M11 3h1v1h-1z"/><path fill="#0b0a0d" d="M0 4h1v1h-1z"/><path fill="#fff" d="M1 4h1v1h-1z"/><path fill="#2f8bff" d="M2 4h5v1h-5z"/><path fill="#ffd83d" d="M7 4h2v1h-2z"/><path fill="#2f8bff" d="M9 4h1v1h-1z"/><path fill="#fff" d="M10 4h1v1h-1z"/><path fill="#0b0a0d" d="M11 4h1v1h-1z"/><path fill="#0b0a0d" d="M0 5h1v1h-1z"/><path fill="#fff" d="M1 5h1v1h-1z"/><path fill="#2f8bff" d="M2 5h2v1h-2z"/><path fill="#5fd01f" d="M4 5h1v1h-1z"/><path fill="#2f8bff" d="M5 5h5v1h-5z"/><path fill="#fff" d="M10 5h1v1h-1z"/><path fill="#0b0a0d" d="M11 5h1v1h-1z"/><path fill="#0b0a0d" d="M0 6h1v1h-1z"/><path fill="#fff" d="M1 6h1v1h-1z"/><path fill="#2f8bff" d="M2 6h1v1h-1z"/><path fill="#5fd01f" d="M3 6h3v1h-3z"/><path fill="#2f8bff" d="M6 6h2v1h-2z"/><path fill="#5fd01f" d="M8 6h1v1h-1z"/><path fill="#2f8bff" d="M9 6h1v1h-1z"/><path fill="#fff" d="M10 6h1v1h-1z"/><path fill="#0b0a0d" d="M11 6h1v1h-1z"/><path fill="#0b0a0d" d="M0 7h1v1h-1z"/><path fill="#fff" d="M1 7h1v1h-1z"/><path fill="#5fd01f" d="M2 7h8v1h-8z"/><path fill="#fff" d="M10 7h1v1h-1z"/><path fill="#0b0a0d" d="M11 7h1v1h-1z"/><path fill="#0b0a0d" d="M0 8h1v1h-1z"/><path fill="#fff" d="M1 8h1v1h-1z"/><path fill="#5fd01f" d="M2 8h8v1h-8z"/><path fill="#fff" d="M10 8h1v1h-1z"/><path fill="#0b0a0d" d="M11 8h1v1h-1z"/><path fill="#0b0a0d" d="M0 9h1v1h-1z"/><path fill="#fff" d="M1 9h10v1h-10z"/><path fill="#0b0a0d" d="M11 9h1v1h-1z"/><path fill="#0b0a0d" d="M0 10h1v1h-1z"/><path fill="#fff" d="M1 10h10v1h-10z"/><path fill="#0b0a0d" d="M11 10h1v1h-1z"/><path fill="#0b0a0d" d="M0 11h12v1h-12z"/></svg><h3>TempPhoto</h3></div><p>An iOS Shortcut that deletes photos after a set time.</p><div class="tags"><span class="tag">iOS</span><span class="tag">Automation</span></div></div></article>
+        <article class="proj win"><p class="bar"><span>Live</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M3 0h6v1h-6z"/><path fill="#0b0a0d" d="M2 1h1v1h-1z"/><path fill="#ffd83d" d="M3 1h6v1h-6z"/><path fill="#0b0a0d" d="M9 1h1v1h-1z"/><path fill="#0b0a0d" d="M1 2h1v1h-1z"/><path fill="#ffd83d" d="M2 2h3v1h-3z"/><path fill="#0b0a0d" d="M5 2h2v1h-2z"/><path fill="#ffd83d" d="M7 2h3v1h-3z"/><path fill="#0b0a0d" d="M10 2h1v1h-1z"/><path fill="#0b0a0d" d="M0 3h1v1h-1z"/><path fill="#ffd83d" d="M1 3h4v1h-4z"/><path fill="#0b0a0d" d="M5 3h2v1h-2z"/><path fill="#ffd83d" d="M7 3h4v1h-4z"/><path fill="#0b0a0d" d="M11 3h1v1h-1z"/><path fill="#0b0a0d" d="M0 4h1v1h-1z"/><path fill="#ffd83d" d="M1 4h4v1h-4z"/><path fill="#0b0a0d" d="M5 4h2v1h-2z"/><path fill="#ffd83d" d="M7 4h4v1h-4z"/><path fill="#0b0a0d" d="M11 4h1v1h-1z"/><path fill="#0b0a0d" d="M0 5h1v1h-1z"/><path fill="#ffd83d" d="M1 5h4v1h-4z"/><path fill="#0b0a0d" d="M5 5h4v1h-4z"/><path fill="#ffd83d" d="M9 5h2v1h-2z"/><path fill="#0b0a0d" d="M11 5h1v1h-1z"/><path fill="#0b0a0d" d="M0 6h1v1h-1z"/><path fill="#ffd83d" d="M1 6h4v1h-4z"/><path fill="#0b0a0d" d="M5 6h4v1h-4z"/><path fill="#ffd83d" d="M9 6h2v1h-2z"/><path fill="#0b0a0d" d="M11 6h1v1h-1z"/><path fill="#0b0a0d" d="M0 7h1v1h-1z"/><path fill="#ffd83d" d="M1 7h10v1h-10z"/><path fill="#0b0a0d" d="M11 7h1v1h-1z"/><path fill="#0b0a0d" d="M0 8h1v1h-1z"/><path fill="#ffd83d" d="M1 8h10v1h-10z"/><path fill="#0b0a0d" d="M11 8h1v1h-1z"/><path fill="#0b0a0d" d="M1 9h1v1h-1z"/><path fill="#ffd83d" d="M2 9h8v1h-8z"/><path fill="#0b0a0d" d="M10 9h1v1h-1z"/><path fill="#0b0a0d" d="M2 10h1v1h-1z"/><path fill="#ffd83d" d="M3 10h6v1h-6z"/><path fill="#0b0a0d" d="M9 10h1v1h-1z"/><path fill="#0b0a0d" d="M3 11h6v1h-6z"/></svg><h3>Vesper Standard Time</h3></div><p>A different fix for daylight saving time: clocks shift about 20 seconds a night.</p><div class="tags"><span class="tag">Original Concept</span><span class="tag">Web App</span></div><a href="https://vesperstandardtime.com/" target="_blank" rel="noopener">Visit site</a></div></article>
+        <article class="proj win"><p class="bar"><span>Live</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M0 0h12v1h-12z"/><path fill="#0b0a0d" d="M0 1h1v1h-1z"/><path fill="#8a3ffc" d="M1 1h2v1h-2z"/><path fill="#0b0a0d" d="M3 1h1v1h-1z"/><path fill="#fff" d="M4 1h2v1h-2z"/><path fill="#0b0a0d" d="M6 1h1v1h-1z"/><path fill="#fff" d="M7 1h2v1h-2z"/><path fill="#0b0a0d" d="M9 1h3v1h-3z"/><path fill="#0b0a0d" d="M0 2h1v1h-1z"/><path fill="#8a3ffc" d="M1 2h2v1h-2z"/><path fill="#0b0a0d" d="M3 2h1v1h-1z"/><path fill="#fff" d="M4 2h2v1h-2z"/><path fill="#0b0a0d" d="M6 2h1v1h-1z"/><path fill="#fff" d="M7 2h2v1h-2z"/><path fill="#0b0a0d" d="M9 2h1v1h-1z"/><path fill="#ff7a1a" d="M10 2h1v1h-1z"/><path fill="#0b0a0d" d="M11 2h1v1h-1z"/><path fill="#0b0a0d" d="M0 3h12v1h-12z"/><path fill="#0b0a0d" d="M0 4h1v1h-1z"/><path fill="#fff" d="M1 4h2v1h-2z"/><path fill="#0b0a0d" d="M3 4h1v1h-1z"/><path fill="#ff7a1a" d="M4 4h2v1h-2z"/><path fill="#0b0a0d" d="M6 4h1v1h-1z"/><path fill="#fff" d="M7 4h2v1h-2z"/><path fill="#0b0a0d" d="M9 4h1v1h-1z"/><path fill="#2f8bff" d="M10 4h1v1h-1z"/><path fill="#0b0a0d" d="M11 4h1v1h-1z"/><path fill="#0b0a0d" d="M0 5h1v1h-1z"/><path fill="#fff" d="M1 5h2v1h-2z"/><path fill="#0b0a0d" d="M3 5h1v1h-1z"/><path fill="#ff7a1a" d="M4 5h2v1h-2z"/><path fill="#0b0a0d" d="M6 5h1v1h-1z"/><path fill="#fff" d="M7 5h2v1h-2z"/><path fill="#0b0a0d" d="M9 5h1v1h-1z"/><path fill="#2f8bff" d="M10 5h1v1h-1z"/><path fill="#0b0a0d" d="M11 5h1v1h-1z"/><path fill="#0b0a0d" d="M0 6h12v1h-12z"/><path fill="#0b0a0d" d="M0 7h1v1h-1z"/><path fill="#2f8bff" d="M1 7h2v1h-2z"/><path fill="#0b0a0d" d="M3 7h1v1h-1z"/><path fill="#fff" d="M4 7h2v1h-2z"/><path fill="#0b0a0d" d="M6 7h1v1h-1z"/><path fill="#8a3ffc" d="M7 7h2v1h-2z"/><path fill="#0b0a0d" d="M9 7h1v1h-1z"/><path fill="#fff" d="M10 7h1v1h-1z"/><path fill="#0b0a0d" d="M11 7h1v1h-1z"/><path fill="#0b0a0d" d="M0 8h1v1h-1z"/><path fill="#2f8bff" d="M1 8h2v1h-2z"/><path fill="#0b0a0d" d="M3 8h1v1h-1z"/><path fill="#fff" d="M4 8h2v1h-2z"/><path fill="#0b0a0d" d="M6 8h1v1h-1z"/><path fill="#8a3ffc" d="M7 8h2v1h-2z"/><path fill="#0b0a0d" d="M9 8h1v1h-1z"/><path fill="#fff" d="M10 8h1v1h-1z"/><path fill="#0b0a0d" d="M11 8h1v1h-1z"/><path fill="#0b0a0d" d="M0 9h12v1h-12z"/><path fill="#0b0a0d" d="M0 10h1v1h-1z"/><path fill="#ff7a1a" d="M1 10h2v1h-2z"/><path fill="#0b0a0d" d="M3 10h1v1h-1z"/><path fill="#2f8bff" d="M4 10h2v1h-2z"/><path fill="#0b0a0d" d="M6 10h1v1h-1z"/><path fill="#fff" d="M7 10h2v1h-2z"/><path fill="#0b0a0d" d="M9 10h1v1h-1z"/><path fill="#8a3ffc" d="M10 10h1v1h-1z"/><path fill="#0b0a0d" d="M11 10h1v1h-1z"/><path fill="#0b0a0d" d="M0 11h12v1h-12z"/></svg><h3>AERO 16</h3></div><p>A daily grid logic puzzle that explains wrong answers and counts your streak.</p><div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind</span></div><a href="https://aero-16.netlify.app/" target="_blank" rel="noopener">Visit site</a></div></article>
+        <article class="proj win"><p class="bar"><span>In progress</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M4 0h4v1h-4z"/><path fill="#0b0a0d" d="M3 1h1v1h-1z"/><path fill="#8a3ffc" d="M4 1h4v1h-4z"/><path fill="#0b0a0d" d="M8 1h1v1h-1z"/><path fill="#0b0a0d" d="M3 2h1v1h-1z"/><path fill="#8a3ffc" d="M4 2h1v1h-1z"/><path fill="#fff" d="M5 2h1v1h-1z"/><path fill="#8a3ffc" d="M6 2h2v1h-2z"/><path fill="#0b0a0d" d="M8 2h1v1h-1z"/><path fill="#0b0a0d" d="M3 3h1v1h-1z"/><path fill="#8a3ffc" d="M4 3h1v1h-1z"/><path fill="#fff" d="M5 3h1v1h-1z"/><path fill="#8a3ffc" d="M6 3h2v1h-2z"/><path fill="#0b0a0d" d="M8 3h1v1h-1z"/><path fill="#0b0a0d" d="M1 4h1v1h-1z"/><path fill="#0b0a0d" d="M3 4h1v1h-1z"/><path fill="#8a3ffc" d="M4 4h4v1h-4z"/><path fill="#0b0a0d" d="M8 4h1v1h-1z"/><path fill="#0b0a0d" d="M10 4h1v1h-1z"/><path fill="#0b0a0d" d="M1 5h1v1h-1z"/><path fill="#0b0a0d" d="M3 5h1v1h-1z"/><path fill="#8a3ffc" d="M4 5h4v1h-4z"/><path fill="#0b0a0d" d="M8 5h1v1h-1z"/><path fill="#0b0a0d" d="M10 5h1v1h-1z"/><path fill="#0b0a0d" d="M1 6h1v1h-1z"/><path fill="#0b0a0d" d="M4 6h4v1h-4z"/><path fill="#0b0a0d" d="M10 6h1v1h-1z"/><path fill="#0b0a0d" d="M2 7h1v1h-1z"/><path fill="#0b0a0d" d="M9 7h1v1h-1z"/><path fill="#0b0a0d" d="M3 8h6v1h-6z"/><path fill="#0b0a0d" d="M5 9h2v1h-2z"/><path fill="#0b0a0d" d="M5 10h2v1h-2z"/><path fill="#0b0a0d" d="M3 11h6v1h-6z"/></svg><h3>Krisys</h3></div><p>A Twitch extension. Debaters' arguments go to Claude, which breaks them down live.</p><div class="tags"><span class="tag">Twitch</span><span class="tag">Claude API</span><span class="tag">Whisper API</span></div></div></article>
+        <article class="proj win"><p class="bar"><span>In progress</span></p><div class="in"><div class="name"><svg class="pix" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a0d" d="M5 0h2v1h-2z"/><path fill="#0b0a0d" d="M4 1h1v1h-1z"/><path fill="#ff3d8b" d="M5 1h2v1h-2z"/><path fill="#0b0a0d" d="M7 1h1v1h-1z"/><path fill="#0b0a0d" d="M3 2h1v1h-1z"/><path fill="#ff3d8b" d="M4 2h4v1h-4z"/><path fill="#0b0a0d" d="M8 2h1v1h-1z"/><path fill="#0b0a0d" d="M2 3h1v1h-1z"/><path fill="#ff3d8b" d="M3 3h6v1h-6z"/><path fill="#0b0a0d" d="M9 3h1v1h-1z"/><path fill="#0b0a0d" d="M1 4h1v1h-1z"/><path fill="#ff3d8b" d="M2 4h8v1h-8z"/><path fill="#0b0a0d" d="M10 4h1v1h-1z"/><path fill="#0b0a0d" d="M0 5h12v1h-12z"/><path fill="#0b0a0d" d="M1 6h1v1h-1z"/><path fill="#fff" d="M2 6h8v1h-8z"/><path fill="#0b0a0d" d="M10 6h1v1h-1z"/><path fill="#0b0a0d" d="M1 7h1v1h-1z"/><path fill="#fff" d="M2 7h1v1h-1z"/><path fill="#2f8bff" d="M3 7h2v1h-2z"/><path fill="#fff" d="M5 7h2v1h-2z"/><path fill="#0b0a0d" d="M7 7h2v1h-2z"/><path fill="#fff" d="M9 7h1v1h-1z"/><path fill="#0b0a0d" d="M10 7h1v1h-1z"/><path fill="#0b0a0d" d="M1 8h1v1h-1z"/><path fill="#fff" d="M2 8h1v1h-1z"/><path fill="#2f8bff" d="M3 8h2v1h-2z"/><path fill="#fff" d="M5 8h2v1h-2z"/><path fill="#0b0a0d" d="M7 8h2v1h-2z"/><path fill="#fff" d="M9 8h1v1h-1z"/><path fill="#0b0a0d" d="M10 8h1v1h-1z"/><path fill="#0b0a0d" d="M1 9h1v1h-1z"/><path fill="#fff" d="M2 9h5v1h-5z"/><path fill="#0b0a0d" d="M7 9h1v1h-1z"/><path fill="#ffd83d" d="M8 9h1v1h-1z"/><path fill="#fff" d="M9 9h1v1h-1z"/><path fill="#0b0a0d" d="M10 9h1v1h-1z"/><path fill="#0b0a0d" d="M1 10h1v1h-1z"/><path fill="#fff" d="M2 10h5v1h-5z"/><path fill="#0b0a0d" d="M7 10h2v1h-2z"/><path fill="#fff" d="M9 10h1v1h-1z"/><path fill="#0b0a0d" d="M10 10h1v1h-1z"/><path fill="#0b0a0d" d="M1 11h10v1h-10z"/></svg><h3>FamilyTime</h3></div><p>Time-of-day limits, per-app controls, and usage views for parents on iOS.</p><div class="tags"><span class="tag">iOS</span><span class="tag">SwiftUI</span><span class="tag">FamilyControls</span></div></div></article>
       </div>
     </div>
   </section>
 
   <section class="band" id="about">
     <div class="wrap about">
+      <img class="me" src="icons/matt-computer.jpg" width="720" height="720" loading="lazy" alt="Pixel portrait of Matt looking out of an orange computer">
       <div>
-        <p class="eyebrow">About</p>
         <h2>Hi, I'm Matt.</h2>
         <p>I'm a product leader with 10+ years in streaming and media. I lead with user empathy, product instinct, and data.</p>
         <p>Off the clock I read classic sci-fi, do puzzles, and try every new AI tool. I once lived in a caravan in the desert for a year.</p>
@@ -638,27 +779,25 @@ html.on-desk, .on-desk body { background: #fff; }
   <section class="band" id="praise">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Recommendations</p>
         <h2>What people actually say.</h2>
       </div>
       <div class="quotes-big">
-        <figure class="quote feature"><blockquote><p>"Matt delivered one of the most impressive product interviews I've seen... Bringing him on board was an easy decision.</p><p>He led the product strategy for evolving our Connected Devices platform into a shared architecture that allows us to create new league and team apps from a common template. Building on that foundation, Matt drove the product experience and launch of the WNBA Connected apps on Apple TV, Amazon Fire TV, Android TV, and Roku for the 2026 season...</p><p>Matt cares deeply about the fan experience, consistently using fan feedback and data to guide his product decisions... He was constantly exploring new ideas and finding opportunities to automate workflows and improve how we work."</p></blockquote><figcaption><b>Shannon Rhodes</b><span>AVP of Connected Engineering, NBA</span></figcaption></figure>
-        <figure class="quote feature short"><blockquote><p>"Matt hit the ground running immediately and worked to develop dynamic relationships across the organization. Those relationships allowed him to lead a multi-faceted team that was confident in his guidance, while he ensured direction was clear and collaborative. As a result, the application was delivered on-time and exceeded expectations across the board."</p></blockquote><figcaption><b>Kyle Magee</b><span>Digital Product Leader, NBA · managed Matt directly</span></figcaption></figure>
+        <figure class="quote feature win"><blockquote><p>"Matt delivered one of the most impressive product interviews I've seen... Bringing him on board was an easy decision.</p><p>He led the product strategy for evolving our Connected Devices platform into a shared architecture that allows us to create new league and team apps from a common template. Building on that foundation, Matt drove the product experience and launch of the WNBA Connected apps on Apple TV, Amazon Fire TV, Android TV, and Roku for the 2026 season...</p><p>Matt cares deeply about the fan experience, consistently using fan feedback and data to guide his product decisions... He was constantly exploring new ideas and finding opportunities to automate workflows and improve how we work."</p></blockquote><figcaption><b>Shannon Rhodes</b><span>AVP of Connected Engineering, NBA</span></figcaption></figure>
+        <figure class="quote feature short win"><blockquote><p>"Matt hit the ground running immediately and worked to develop dynamic relationships across the organization. Those relationships allowed him to lead a multi-faceted team that was confident in his guidance, while he ensured direction was clear and collaborative. As a result, the application was delivered on-time and exceeded expectations across the board."</p></blockquote><figcaption><b>Kyle Magee</b><span>Digital Product Leader, NBA · managed Matt directly</span></figcaption></figure>
       </div>
       <div class="quotes">
-        <figure class="quote"><blockquote>"I had the pleasure of working closely with Matt, and I can confidently say that he is one of the most exceptional product managers I've encountered. His ability to navigate the complexities of product development while maintaining a clear focus on the user and business goals is truly remarkable. Beyond his technical prowess, Matt's leadership style fosters trust and collaboration."</blockquote><figcaption><b>Adrian Cireasa</b><span>Project Manager, Nickelodeon</span></figcaption></figure>
-        <figure class="quote"><blockquote>"At Tubi, he demonstrated his ability to drive significant results with key partners like Amazon and Apple. He never shied away from a challenge, happily stepping up to lead when there was a vacuum, like shepherding the Vision Pro launch across the finish line."</blockquote><figcaption><b>David Golan</b><span>Senior Product Manager, Tubi</span></figcaption></figure>
-        <figure class="quote"><blockquote>"His ability to clearly articulate the product vision was instrumental in aligning our team. Whether engaging with stakeholders, negotiating priorities, or updating leadership, he did so with confidence and clarity."</blockquote><figcaption><b>Ben Clissen</b><span>Senior Technical PM, Paramount Global</span></figcaption></figure>
-        <figure class="quote"><blockquote>"As a designer, I relied on information that would help develop better designs and Matthew was a pivotal point of contact for all creative needs. His communication and collaborative efforts really refined our design process."</blockquote><figcaption><b>Rebecca Laval</b><span>Product Design, Tubi</span></figcaption></figure>
-        <figure class="quote"><blockquote>"Matthew led experiments to improve conversion metrics on our various app stores, leading ideation and pressure-testing creative theories. As Tubi expands globally, we have Matthew to thank for laying the foundation of our App Store efforts."</blockquote><figcaption><b>Dan Bowman</b><span>Product Growth, Tubi</span></figcaption></figure>
-        <figure class="quote"><blockquote>"Matt created very clear and well-documented tickets. He was ready to jump on a call any time we had misunderstandings and had a very positive attitude. He will bring a lot of value through his vast experience, knowledge, kindness, and patience."</blockquote><figcaption><b>Diana Daia</b><span>iOS Software Engineer, Cognizant / Nickelodeon</span></figcaption></figure>
+        <figure class="quote win"><blockquote>"I had the pleasure of working closely with Matt, and I can confidently say that he is one of the most exceptional product managers I've encountered. His ability to navigate the complexities of product development while maintaining a clear focus on the user and business goals is truly remarkable. Beyond his technical prowess, Matt's leadership style fosters trust and collaboration."</blockquote><figcaption><b>Adrian Cireasa</b><span>Project Manager, Nickelodeon</span></figcaption></figure>
+        <figure class="quote win"><blockquote>"At Tubi, he demonstrated his ability to drive significant results with key partners like Amazon and Apple. He never shied away from a challenge, happily stepping up to lead when there was a vacuum, like shepherding the Vision Pro launch across the finish line."</blockquote><figcaption><b>David Golan</b><span>Senior Product Manager, Tubi</span></figcaption></figure>
+        <figure class="quote win"><blockquote>"His ability to clearly articulate the product vision was instrumental in aligning our team. Whether engaging with stakeholders, negotiating priorities, or updating leadership, he did so with confidence and clarity."</blockquote><figcaption><b>Ben Clissen</b><span>Senior Technical PM, Paramount Global</span></figcaption></figure>
+        <figure class="quote win"><blockquote>"As a designer, I relied on information that would help develop better designs and Matthew was a pivotal point of contact for all creative needs. His communication and collaborative efforts really refined our design process."</blockquote><figcaption><b>Rebecca Laval</b><span>Product Design, Tubi</span></figcaption></figure>
+        <figure class="quote win"><blockquote>"Matthew led experiments to improve conversion metrics on our various app stores, leading ideation and pressure-testing creative theories. As Tubi expands globally, we have Matthew to thank for laying the foundation of our App Store efforts."</blockquote><figcaption><b>Dan Bowman</b><span>Product Growth, Tubi</span></figcaption></figure>
+        <figure class="quote win"><blockquote>"Matt created very clear and well-documented tickets. He was ready to jump on a call any time we had misunderstandings and had a very positive attitude. He will bring a lot of value through his vast experience, knowledge, kindness, and patience."</blockquote><figcaption><b>Diana Daia</b><span>iOS Software Engineer, Cognizant / Nickelodeon</span></figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="band" id="contact">
-    <div class="wrap contact">
-      <p class="eyebrow">Contact</p>
+    <div class="wrap contact win"><p class="bar"><span>Contact</span></p><div class="in">
       <h2>Let's talk corners.</h2>
       <p>I'm looking at Director of Product and Senior PM roles in streaming, CTV, and platform products.</p>
       <div class="mail">
@@ -666,12 +805,17 @@ html.on-desk, .on-desk body { background: #fff; }
         <button class="btn" id="copy" type="button">Copy email</button>
         <a class="btn ghost" href="https://www.linkedin.com/in/englermatthew" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <footer>Matt Engler © 2026. Product Mattager.</footer>
+  <footer>Matt Engler © 2026. Product Mattager.<br>Video voice: <a href="https://github.com/kyutai-labs/pocket-tts" target="_blank" rel="noopener">Pocket TTS</a> by Kyutai, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</footer>
 </div>
 </main>
+
+<dialog class="player win" id="player" aria-labelledby="player-title">
+  <p class="bar"><button type="button" id="player-close" aria-label="Close video"></button><span id="player-title"></span></p>
+  <video id="player-video" controls playsinline preload="none"></video>
+</dialog>
 
 <div class="gauge" id="gauge" aria-hidden="true"><b id="era">NBA</b><span id="year">2026</span></div>
 
@@ -747,6 +891,29 @@ html.on-desk, .on-desk body { background: #fff; }
   document.querySelectorAll('[data-jump]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); jumpTo(b.dataset.jump); });
   });
+
+  // ---------- lower page: furniture color and the video player ----------
+  (function () {
+    var root = document.documentElement, rest = document.getElementById('rest'), meta = document.querySelector('meta[name="theme-color"]'), was = false;
+    function check() {
+      var low = rest.getBoundingClientRect().top < innerHeight * 0.4;
+      if (low === was) return; was = low;
+      root.classList.toggle('lower', low);
+      meta.content = low || root.classList.contains('on-desk') ? '#ffffff' : '#0f0c14';
+    }
+    addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+    var dlg = document.getElementById('player'), vid = document.getElementById('player-video'), ttl = document.getElementById('player-title');
+    document.querySelectorAll('.vid').forEach(function (b) {
+      b.addEventListener('click', function () {
+        ttl.textContent = b.dataset.title; vid.src = b.dataset.video; dlg.showModal();
+        var pl = vid.play(); if (pl) pl.catch(function () {});
+      });
+    });
+    dlg.addEventListener('close', function () { vid.pause(); vid.removeAttribute('src'); vid.load(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    document.getElementById('player-close').addEventListener('click', function () { dlg.close(); });
+  })();
+
   document.querySelector('.brand').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   var canvas = document.getElementById('scene');
@@ -1915,7 +2082,7 @@ html.on-desk, .on-desk body { background: #fff; }
   }
 
   // ---------- rail ----------
-  var sections = ['building', 'about', 'contact'].map(function (id) { return document.getElementById(id); });
+  var sections = ['videos', 'building', 'about', 'contact'].map(function (id) { return document.getElementById(id); });
   function updateRail(f, inTunnel) {
     var on = -1;
     if (inTunnel) {
